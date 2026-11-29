@@ -1,11 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --font-main: "Alexandria", sans-serif;
+  --font-main: "Cairo", sans-serif;
   --color-main: #fffbeb;
+  --color-secandary: #f6f6f8;
   --color-accent: #fcd34d;
-  --color-primary: #312c85;
+  --color-primary: #11243c;
   --color-mute: #99a1af;
 }
 

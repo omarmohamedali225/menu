@@ -5,6 +5,7 @@ import { Outlet } from "react-router";
 import StorageCartContext from "@/hooks/useCartStorage";
 import { useExistTenant, useProfile } from "@/features/menu/hooks";
 import { useEffect } from "react";
+import Footer from "../Footer";
 
 export default function RootLayout() {
   const { data, isError, isLoading } = useExistTenant();
@@ -36,9 +37,10 @@ export default function RootLayout() {
       <StorageCartContext>
         <Navbar />
         <Cart />
-        <div className="max-w-4xl mx-auto py-3 px-4">
+        <div className="max-w-4xl mx-auto pt-3 px-4">
           <Outlet />
         </div>
+        <Footer />
       </StorageCartContext>
     </CartContext>
   );

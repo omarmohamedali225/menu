@@ -34,7 +34,7 @@ export default function NotFound() {
 
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link
-            to={"/dashboard"}
+            to={"/4bdda6c9-31f9-42a2-88d1-c28db71da743"}
             className="rounded-xl bg-amber-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-amber-600 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
           >
             الرئيسية

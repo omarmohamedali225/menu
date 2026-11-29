@@ -1,9 +1,6 @@
 import AuthGuards from "@/guards/AuthGuards";
-import GuestGuards from "@/guards/GuestGuards";
 import DashboardLayout from "@/components/dashboard/layouts/DashLayout";
 import RootLayout from "@/components/menu/layouts/RootLayout";
-import Login from "@/pages/auth/Login";
-import Register from "@/pages/auth/Register";
 import Categories from "@/pages/Categories";
 import Dashboard from "@/pages/Dashboard";
 import Extras from "@/pages/Extras";
@@ -12,12 +9,18 @@ import Offers from "@/pages/Offers";
 import Products from "@/pages/Products";
 import { createBrowserRouter } from "react-router";
 import NotFound from "@/pages/NotFound";
+import AllMenu from "@/pages/AllMenu";
+import Favorite from "@/pages/Favorite";
 
 export const router = createBrowserRouter([
   {
     Component: RootLayout,
     path: "/:tenantId",
-    children: [{ index: true, Component: Menu }],
+    children: [
+      { index: true, Component: Menu },
+      { path: "menu", Component: AllMenu },
+      { path: "favorite", Component: Favorite },
+    ],
   },
   {
     Component: AuthGuards,
@@ -35,19 +38,19 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  {
-    Component: GuestGuards,
-    children: [
-      {
-        path: "/register",
-        Component: Register,
-      },
-      {
-        path: "/",
-        Component: Login,
-      },
-    ],
-  },
+  // {
+  //   Component: GuestGuards,
+  //   children: [
+  //     {
+  //       path: "/register",
+  //       Component: Register,
+  //     },
+  //     {
+  //       path: "/",
+  //       Component: Login,
+  //     },
+  //   ],
+  // },
   {
     path: "*",
     Component: NotFound,

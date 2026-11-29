@@ -45,6 +45,7 @@ export default function Register() {
 الحالة: غير مفعّل ⛔`);
   }
 
+
   return (
     <div className="w-full h-screen flex items-center justify-center from-[#AB081D] to-primary text-white bg-linear-to-r">
       <div className="w-full max-w-md p-5">

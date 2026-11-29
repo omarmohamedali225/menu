@@ -8,7 +8,7 @@ import useBack from "@/hooks/useBack";
 import { message } from "antd";
 import { useCartStorage } from "@/hooks/useCartStorage";
 import { NumberAr } from "@/helpers/helper";
-import { Plus } from "lucide-react";
+import { FaCartPlus } from "react-icons/fa";
 // import type { CartType } from "@/types/Products";
 
 export default function Item({ product }: { product: ProductWithCategories }) {
@@ -26,8 +26,8 @@ export default function Item({ product }: { product: ProductWithCategories }) {
     setSelectProduct(null),
   );
 
-  const { data, addItem } = useCartStorage();
-  const exist = data.find((e) => e.id === product.id && e.type === "product");
+  const { addItem } = useCartStorage();
+  // const exist = data.find((e) => e.id === product.id && e.type === "product");
 
   return (
     <>
@@ -39,44 +39,64 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         }}
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        style={{
-          backgroundColor: !product.is_available
-            ? "oklch(88.5% 0.062 18.334)"
-            : "",
-        }}
-        className="bg-white flex flex-col sm:flex-row p-2 rounded-2xl select-none group border border-primary-100 hover:translate-0.5 transition-transform shadow"
+        // viewport={{ once: true }}
+        // style={{
+        //   backgroundColor: !product.is_available
+        //     ? "oklch(88.5% 0.062 18.334)"
+        //     : "",
+        // }}
+        className="bg-white flex flex-col rounded-2xl select-none group border border-gray-200 border-primary-100 hover:translate-0.5 transition-transform shadow"
       >
-        {/* <div className="relative w-full h-28 sm:w-26 md:h-26 shrink-0 overflow-hidden"> */}
-        {/* <img
-            src={
-              "https://placehold.co/600x600/fef3c7/b45309/webp?text=" +
-              product.name
-            }
-            className="w-full h-full aspect-square object-cover group-hover:scale-105 transition-transform"
-            alt={""}
-          /> */}
-        {/* <div className="w-full h-full border"></div>
-          {!product.is_available && (
-            <span className="absolute flex-1 top-2 left-2 bg-red-200 text-red-950 px-2 py-1 text-[10px] rounded">
-              مش متوفر
-            </span>
-          )}
-        </div> */}
+        {!product.id ? (
+          <div className="flex w-full h-full items-center justify-center bg-gray-100 text-gray-400">
+            <svg
+              className="h-12 w-12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M2.25 15.75l5.16-5.16a2.25 2.25 0 013.18 0l5.16 5.16m-1.5-1.5l1.41-1.41a2.25 2.25 0 013.18 0l2.34 2.34M3.75 21h16.5a1.5 1.5 0 001.5-1.5V4.5a1.5 1.5 0 00-1.5-1.5H3.75a1.5 1.5 0 00-1.5 1.5v15a1.5 1.5 0 001.5 1.5z"
+              />
+            </svg>
+          </div>
+        ) : (
+          <div className="relative aspect-1 rounded-t-2xl shrink-0 overflow-hidden">
+            <img
+              src={"/test.webp"}
+              className="w-full h-full aspect-square object-cover transition-transform"
+              alt={""}
+            />
+            <div className="w-full h-full border"></div>
+            {!product.is_available && (
+              <span className="absolute flex-1 top-2 left-2 bg-red-200 text-red-950 px-2 py-1 text-[10px] rounded">
+                مش متوفر
+              </span>
+            )}
+            {product.extras.filter((e) => e.is_available).length > 0 && (
+              <span className="absolute flex-1 bottom-2 right-2 bg-[#FBEACB] text-[#7A2E00] px-2 py-1 text-[10px] rounded">
+                إضافات متاحة
+              </span>
+            )}
+          </div>
+        )}
         <div className="p-2 flex flex-col flex-1  space-y-2">
           <h1>{product.name}</h1>
-          {product.extras.filter((e) => e.is_available).length > 0 && (
+          {/* {product.extras.filter((e) => e.is_available).length > 0 && (
             <p className="text-[10px] bg-[#FBEACB] text-[#7A2E00] w-fit py-1 px-2 text-sm rounded-2xl tracking-wider">
               إضافات متاحة
             </p>
-          )}
-          {!product.is_available && (
+          )} */}
+          {/* {!product.is_available && (
             <span className="bg-red-300 max-w-fit text-red-950 px-2 py-1 text-[10px] rounded">
               غير متوفر حاليا
             </span>
-          )}
+          )} */}
           <div className="mt-auto">
-            <h2 className="text-lg text-amber-700 font-extrabold">
+            <h2 className="text-lg text-primary font-extrabold">
               {NumberAr(product.price)}{" "}
               <small className="font-normal text-xs">ج.م</small>
             </h2>
@@ -90,9 +110,9 @@ export default function Item({ product }: { product: ProductWithCategories }) {
                   setSelectProduct(product);
                   addEventModal();
                 }}
-                className="float-end border-primary border-2 text-[12px] px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
+                className="float-end min-w-6 w-max h-6 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
               >
-                قم بالاختيار
+                <FaCartPlus size={15} />
               </button>
             ) : (
               <button
@@ -108,13 +128,13 @@ export default function Item({ product }: { product: ProductWithCategories }) {
                     extra: [],
                   });
                 }}
-                className="float-end min-w-6 w-max h-6 flex items-center justify-center  border-primary border-2 text-[12px] px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
+                className="float-end min-w-6 w-max h-6 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
               >
-                {exist?.quantity ? (
+                {/* {exist?.quantity ? (
                   "اتضاف منه " + NumberAr(exist?.quantity)
                 ) : (
-                  <Plus size={10} />
-                )}
+                )} */}
+                <FaCartPlus size={15} />
                 {/* <small>{NumberAr(exist?.quantity)}</small> */}
               </button>
             )}

@@ -1,13 +1,32 @@
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
 import {
   fetchCategories,
   fetchExtras,
   fetchMenu,
   fetchOffers,
+  fetchProductFeatured,
+  fetchProducts,
   fetchProfile,
   fetchTenantExists,
 } from "./api";
 import useTenantIdwithParams from "@/hooks/useTenantIdwithParams";
+
+export function useProductFeatured({
+  categoryKey = "all",
+}: {
+  categoryKey: string;
+}) {
+  const tenantId = useTenantIdwithParams();
+
+  return useQuery({
+    queryKey: ["productFeatured", tenantId, categoryKey],
+    queryFn: () => {
+      return fetchProductFeatured(tenantId!, categoryKey);
+    },
+    staleTime: 60 * 60 * 1000, //cache 1 hour
+    enabled: !!tenantId,
+  });
+}
 
 export function useMenu() {
   const tenantId = useTenantIdwithParams();
@@ -17,6 +36,24 @@ export function useMenu() {
     queryFn: () => fetchMenu(tenantId!),
     staleTime: 60 * 60 * 1000, //cache 1 hour
     enabled: !!tenantId,
+  });
+}
+export function useProductsScroll({
+  categoryKey = "all",
+}: {
+  categoryKey: string;
+}) {
+  const tenantId = useTenantIdwithParams();
+
+  return useInfiniteQuery({
+    queryKey: ["products", tenantId,categoryKey],
+    queryFn: ({ pageParam }) =>
+      fetchProducts(tenantId!, categoryKey, pageParam),
+    staleTime: 60 * 60 * 1000, //cache 1 hour
+    enabled: !!tenantId,
+    initialPageParam: 0,
+    getNextPageParam: (last) =>
+      (last.page + 1) * last.pageSize < last.count ? last.page + 1 : undefined,
   });
 }
 
