@@ -6,8 +6,8 @@ export default function Header() {
   return (
     <div className="relative select-none">
       <img
-        src="off.webp"
-        className="aspect-12/4 md:aspect-12/3 rounded-2xl object-cover"
+        src="https://res.cloudinary.com/dxmadjdfe/image/upload/v1796007093/pexels-djavvadi-7160695.webp"
+        className="aspect-12/4 md:aspect-12/3 h-auto rounded-2xl object-cover"
       />
       <div className="absolute inset-0 bg-linear-to-r from-transparent from-10% to-black/50 rounded-2xl flex justify-center flex-col px-5 md:px-10 items-start">
         <motion.h1
@@ -26,22 +26,22 @@ export default function Header() {
         >
           {profile?.description}
         </motion.h2>
-        <ul>
-          <li className="text-white text-[12px]">
-            رقم التليفون : {profile?.phone}
+      <ul className="">
+        <li className="text-white text-[12px]">
+          رقم التليفون : {profile?.phone}
+        </li>
+        {profile?.status ? (
+          <li className="text-white text-[10px] shrink-0 bg-green-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
+            مفتوح الان
+            <span className="w-1 h-1 bg-green-300 animate-ping block rounded-full"></span>{" "}
           </li>
-          {profile?.status ? (
-            <li className="text-white text-[10px] bg-green-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
-              مفتوح الان
-              <span className="w-1 h-1 bg-green-300 animate-ping block rounded-full"></span>{" "}
-            </li>
-          ) : (
-            <li className="text-white text-[10px] bg-red-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
-              مغلق
-              <span className="w-1 h-1 bg-red-300 block animate-ping rounded-full"></span>{" "}
-            </li>
-          )}
-        </ul>
+        ) : (
+          <li className="text-white text-[10px] shrink-0 bg-red-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
+            مغلق
+            <span className="w-1 h-1 bg-red-300 block animate-ping rounded-full"></span>{" "}
+          </li>
+        )}
+      </ul>
       </div>
     </div>
   );

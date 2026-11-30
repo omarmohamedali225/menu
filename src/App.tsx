@@ -8,7 +8,7 @@ import AuthProvider from "./contexts/AuthContext";
 const queryCLient = new QueryClient();
 function App() {
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="bg-gray-50 min-h-screen flex flex-col">
       {/* <OfflineMode /> */}
       <ConfigProvider
         theme={{
