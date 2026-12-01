@@ -19,6 +19,7 @@ export default function TabsChange() {
     );
   }, [categories]);
 
+
   const CategoryName = useMemo(() => {
     return data.find((e) => e.key === select)?.label ?? "";
   }, [select, data]);
