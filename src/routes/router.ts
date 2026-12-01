@@ -11,6 +11,11 @@ import { createBrowserRouter } from "react-router";
 import NotFound from "@/pages/NotFound";
 import AllMenu from "@/pages/AllMenu";
 import Favorite from "@/pages/Favorite";
+import GuestGuards from "@/guards/GuestGuards";
+import Register from "@/pages/auth/Register";
+import Login from "@/pages/auth/Login";
+import AddProduct from "@/pages/AddProduct";
+import EditProduct from "@/pages/EditProduct";
 
 export const router = createBrowserRouter([
   {
@@ -31,6 +36,8 @@ export const router = createBrowserRouter([
         children: [
           { index: true, Component: Dashboard },
           { path: "products", Component: Products },
+          { path: "products/add", Component: AddProduct },
+          { path: "products/edit/:id", Component: EditProduct },
           { path: "categories", Component: Categories },
           { path: "extras", Component: Extras },
           { path: "offers", Component: Offers },
@@ -38,19 +45,19 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  // {
-  //   Component: GuestGuards,
-  //   children: [
-  //     {
-  //       path: "/register",
-  //       Component: Register,
-  //     },
-  //     {
-  //       path: "/",
-  //       Component: Login,
-  //     },
-  //   ],
-  // },
+  {
+    Component: GuestGuards,
+    children: [
+      {
+        path: "/register",
+        Component: Register,
+      },
+      {
+        path: "/",
+        Component: Login,
+      },
+    ],
+  },
   {
     path: "*",
     Component: NotFound,

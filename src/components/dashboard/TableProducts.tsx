@@ -15,6 +15,7 @@ import Spinner from "../Spinner";
 import { EditText, EditCategory, EditStatus } from "./EditTable";
 import InputSearch from "./InputSearch";
 import useDebounce from "@/hooks/useDebounce";
+import { useNavigate } from "react-router";
 
 type Type = {
   id: number;
@@ -39,7 +40,7 @@ export default function TableProducts() {
   const { data: menu, isLoading: loadMenu } = useMenu(page, pageSize, debounce);
   const { data: categories, isLoading: loadCat } = useCategories();
   const [selectEdit, setSelectEdit] = useState<Type | null>(null);
-
+  const navigate = useNavigate();
   const { mutate: removeProduct, isPending: loadRemoveProduct } =
     useRemoveProduct();
 
@@ -203,6 +204,7 @@ export default function TableProducts() {
             menu={{
               items: [
                 { key: 1, label: "تعديل" },
+                { key: 3, label: "ظهور" },
                 { key: 2, label: "حذف", danger: true },
               ],
               onClick: (e) => {
@@ -212,6 +214,9 @@ export default function TableProducts() {
                 }
                 if (e.key === "2") {
                   removeProduct(p.id);
+                }
+                if (e.key === "3") {
+                navigate('edit/'+p.id)
                 }
               },
             }}
@@ -223,6 +228,7 @@ export default function TableProducts() {
       },
     ];
   }, [
+    navigate,
     categoryFilters,
     categoryOptions,
     onSaveCategory,

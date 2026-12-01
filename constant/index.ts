@@ -1,0 +1,1 @@
+export const ImageURL="https://res.cloudinary.com/dxmadjdfe/image/upload/"

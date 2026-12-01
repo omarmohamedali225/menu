@@ -6,7 +6,7 @@ import { Button } from "antd";
 export default function ItemExtra({ data }: { data: ExtrasTypeApi }) {
   const { mutate, isPending } = useRemoveExtra();
   return (
-    <li className="flex my-3 items-center justify-between border border-gray-200 rounded-lg px-2 py-1">
+    <li className="flex items-center justify-between border border-gray-200 rounded-lg px-2 py-1">
       <div>
         <h2 className="text-sm">{data.name}</h2>
         <h3 className="text-[12px] mt-1 text-gray-400">{data.price} جنية</h3>

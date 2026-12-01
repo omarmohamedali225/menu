@@ -10,7 +10,7 @@ export default function ItemOffer({ data }: { data: OffersTypeApi }) {
   const { mutate: removeOffer, isPending: loadRemove } = useRemoveOffer();
   return (
     <>
-      <li className="flex my-3 justify-between border border-gray-200 rounded-lg px-2 py-1">
+      <li className="flex justify-between border border-gray-200 rounded-lg px-2 py-1">
         <div>
           <h2 className="text-sm">{data.title}</h2>
           <h3 className="text-[12px] mt-1 text-gray-400">{data.description}</h3>

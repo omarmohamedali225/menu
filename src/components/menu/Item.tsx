@@ -10,6 +10,7 @@ import { useCartStorage } from "@/hooks/useCartStorage";
 import { NumberAr } from "@/helpers/helper";
 import { FaCartPlus } from "react-icons/fa";
 // import type { CartType } from "@/types/Products";
+import { ImageURL } from './../../../constant/index';
 
 export default function Item({ product }: { product: ProductWithCategories }) {
   // const { t } = useTranslation();
@@ -47,7 +48,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         // }}
         className="bg-white flex flex-col rounded-2xl select-none group border border-gray-200 border-primary-100 hover:translate-0.5 transition-transform shadow"
       >
-        {!product.id ? (
+        {!product.image_url ? (
           <div className="flex w-full h-full items-center justify-center bg-gray-100 text-gray-400">
             <svg
               className="h-12 w-12"
@@ -66,9 +67,9 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         ) : (
           <div className="relative aspect-1 rounded-t-2xl shrink-0 overflow-hidden">
             <img
-              src={"/test.webp"}
+              src={`${ImageURL}${product.image_url}`}
               className="w-full h-full aspect-square object-cover transition-transform"
-              alt={""}
+              alt={"image-"+product?.name}
             />
             <div className="w-full h-full border"></div>
             {!product.is_available && (
@@ -90,11 +91,11 @@ export default function Item({ product }: { product: ProductWithCategories }) {
               إضافات متاحة
             </p>
           )} */}
-          {/* {!product.is_available && (
+          {!product.is_available && (
             <span className="bg-red-300 max-w-fit text-red-950 px-2 py-1 text-[10px] rounded">
-              غير متوفر حاليا
+              مش متوفر
             </span>
-          )} */}
+          )}
           <div className="mt-auto">
             <h2 className="text-lg text-primary font-extrabold">
               {NumberAr(product.price)}{" "}

@@ -1,4 +1,4 @@
-import { BadgePercent, Home, Layers, Package, PlusCircle } from "lucide-react";
+import { BadgePercent, Home, Layers, Package, Plus, PlusCircle } from "lucide-react";
 import { ListItem } from "../ListItem";
 import { useDrawer } from "@/contexts/OpenDrawer";
 import { motion } from "motion/react";
@@ -6,35 +6,42 @@ import { Grid } from "antd";
 import { useProfile } from "@/features/dashboard/hooks";
 const pages = [
   {
-    id: 1,
+    id: crypto.randomUUID(),
     url: "/dashboard",
     slug: "products",
     title: "الرئيسية",
     icon: <Home />,
   },
   {
-    id: 2,
+    id: crypto.randomUUID(),
     url: "/dashboard/products",
     slug: "products",
     title: "المنتجات",
     icon: <Package />,
   },
   {
-    id: 3,
+    id: crypto.randomUUID(),
+    url: "/dashboard/products/add",
+    slug: "addProducts",
+    title: "أضافة منتج",
+    icon: <Plus />,
+  },
+  {
+    id: crypto.randomUUID(),
     url: "/dashboard/categories",
     slug: "categories",
     title: "التصنيفات",
     icon: <Layers />,
   },
   {
-    id: 4,
+    id: crypto.randomUUID(),
     url: "/dashboard/extras",
     slug: "extras",
     title: "الأضافات",
     icon: <PlusCircle />,
   },
   {
-    id: 5,
+    id: crypto.randomUUID(),
     url: "/dashboard/offers",
     slug: "offers",
     title: "العروض",

@@ -19,12 +19,11 @@ interface Props {
 }
 
 export default function EditProductModal({ product, onClose }: Props) {
-  const { mutate, isPending,error } = useEdit();
+  const { mutate, isPending } = useEdit();
   const [form] = Form.useForm();
   const { data: extras } = useExtras();
 
 
-  console.log(error)
 
   useEffect(() => {
     if (!product) return;

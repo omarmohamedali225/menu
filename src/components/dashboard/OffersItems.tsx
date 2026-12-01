@@ -6,7 +6,7 @@ export default function OffersItems() {
   return (
     <div className="p-4 space-y-3 clear-end">
       {/* shorts */}
-      <ul>
+      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         {data?.map((e) => (
           <ItemOffer key={e.id} data={e} />
         ))}

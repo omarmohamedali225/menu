@@ -1,22 +1,20 @@
-// import { useAddProduct } from "@/features/dashboard/hooks";
-import { useAddProduct, useCategories } from "@/features/dashboard/hooks";
-import { Form, Input, Modal, Select } from "antd";
-import React from "react";
+import { Button } from "antd";
+import { Link } from "react-router";
 
 export default function AddProduct() {
-  const [open, setOpen] = React.useState(false);
-  const { mutate: add, isPending } = useAddProduct();
-  const { data: categories } = useCategories();
-  const [form] = Form.useForm();
+  // const [open, setOpen] = React.useState(false);
+  // const { mutate: add, isPending } = useAddProduct();
+  // const { data: categories } = useCategories();
+  // const [form] = Form.useForm();
   return (
     <div className="flex justify-end">
-      <button
-        onClick={() => setOpen(true)}
+      <Button
+        // onClick={() => setOpen(true)}
         className="border-primary border-2 px-2 py-1 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
       >
-        اضافة منتج
-      </button>
-      <Modal
+        <Link to="add">اضافة منتج</Link>
+      </Button>
+      {/* <Modal
         transitionName=""
         maskTransitionName=""
         open={open}
@@ -47,6 +45,21 @@ export default function AddProduct() {
           }}
           layout="vertical"
         >
+          <Form.Item className="flex-1" label={"صوره المنتج"}>
+            <Upload
+              accept="image/*"
+              maxCount={1}
+              listType="picture-card"
+              beforeUpload={(f) => {
+                // setFile(f);
+                console.log(f);
+                return false;
+              }}
+              // onRemove={() => setFile(null)}
+            >
+              add
+            </Upload>
+          </Form.Item>
           <Form.Item
             name={"name"}
             className="flex-1"
@@ -95,7 +108,7 @@ export default function AddProduct() {
               },
             ]}
           >
-            <Input id="price" type={'number'} placeholder="10 او 40 مثلا" />
+            <Input id="price" type={"number"} placeholder="10 او 40 مثلا" />
           </Form.Item>
 
           <button
@@ -109,7 +122,7 @@ export default function AddProduct() {
             )}
           </button>
         </Form>
-      </Modal>
+      </Modal> */}
     </div>
   );
 }

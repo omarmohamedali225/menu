@@ -19,7 +19,7 @@ export default function ItemCategory({ data }: { data: TypeCategories }) {
   return (
     <>
       <li
-        className={`${data.is_available ? (count.get(data.id) > 0 ? "bg-green-100" : "bg-red-100") : "bg-red-100"} flex my-3 justify-between border border-gray-200 rounded-lg px-2 py-1`}
+        className={`${data.is_available ? (count.get(data.id) > 0 ? "bg-green-100" : "bg-red-100") : "bg-red-100"} flex justify-between border border-gray-200 rounded-lg px-2 py-1`}
       >
         <div>
           <h2 className="text-sm">{data.name}</h2>
@@ -38,22 +38,21 @@ export default function ItemCategory({ data }: { data: TypeCategories }) {
             )}
           </p>
         </div>
+
         <div className="flex flex-col justify-between">
           <Dropdown
             menu={{
               items: [
-                {
-                  key: 1,
-                  label: (
-                    <AvailableSwitch
-                      id={data.id}
-                      value={data.is_available}
-                      table={"categories"}
-                    />
-                  ),
-                },
-                { key: 3, label: "" },
-                { key: 4, label: "" },
+                // {
+                //   key: 1,
+                //   label: (
+                //     <AvailableSwitch
+                //       id={data.id}
+                //       value={data.is_available}
+                //       table={"categories"}
+                //     />
+                //   ),
+                // },
                 { key: 2, label: "حذف", danger: true },
               ],
               onClick: ({ key }) => {
@@ -70,13 +69,18 @@ export default function ItemCategory({ data }: { data: TypeCategories }) {
               size={17}
             />
           </Dropdown>
-          <p className="text-[10px] text-center">
+          {/* <p className="text-[10px] text-center">
             {data.is_available
               ? count.get(data.id) > 0
                 ? "يعمل"
                 : "لا يعمل"
               : "لا يعمل"}
-          </p>
+          </p> */}
+          <AvailableSwitch
+            id={data.id}
+            value={data.is_available}
+            table={"categories"}
+          />
         </div>
       </li>
       {item && (
@@ -95,7 +99,7 @@ export default function ItemCategory({ data }: { data: TypeCategories }) {
             هل انت متأكد انك تريد حذف تصنيف <b>{item?.name}</b>
           </h1>
           <p>
-            التصنيف <b>{item?.is_available ? "متاح" : "مش متاح"}</b> يحتوي علي{" "}
+            التصنيف <b>{item?.is_available ? "مفعل" : "مش مفعل ولم يظهر للعملاء"}</b> يحتوي علي{" "}
             {count.get(data.id)} {count.get(data.id) > 1 ? "منتجات" : "منتج"}
           </p>
         </Modal>

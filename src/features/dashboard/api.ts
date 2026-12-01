@@ -24,7 +24,7 @@ const allProducts = (tenantId: string) => {
     .from("products")
     .select("*,categories(*),extras(*)")
     .eq("tenant_id", tenantId)
-    .order("id", { ascending: false })
+    .order("id", { ascending: false });
 
   return query;
 };
@@ -51,14 +51,11 @@ export async function fetchMenu(
   const q = search.trim().replace(/[%,()]/g, "");
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
-  const { data, error, count } = await products(tenantId, from, to,q);
+  const { data, error, count } = await products(tenantId, from, to, q);
   if (error) throw error;
   return { data, count };
 }
-export async function fetchAllMenu(
-  tenantId: string
-) {
-
+export async function fetchAllMenu(tenantId: string) {
   const { data, error } = await allProducts(tenantId);
   if (error) throw error;
   return data;
@@ -155,30 +152,16 @@ export async function updatePrice(id: number, value: string) {
   return;
 }
 
-type TypeEdit = {
+type TypeEditExtra = {
   id: number;
-  // name: string;
-  // categoryId: string;
-  // price: string;
   extras: { value: string }[];
 };
 
-export async function edit({ data }: { data: TypeEdit }) {
-  // const { error } = await supabase
-  //   .from("products")
-  //   .update({
-  //     name: data.name,
-  //     category_id: data.categoryId,
-  //     price: data.price,
-  //   })
-  //   .eq("id", data.id);
-
+export async function editExtras({ data }: { data: TypeEditExtra }) {
   const { error: error } = await supabase
     .from("product_extras")
     .delete()
     .eq("product_id", data.id);
-
-  console.log(data);
 
   const insert = data.extras.map((e) => ({
     product_id: data.id,
@@ -192,6 +175,48 @@ export async function edit({ data }: { data: TypeEdit }) {
   if (extraErr) message.error("حصل خطا");
 
   if (error) throw error;
+  return;
+}
+type TypeEditProduct = {
+  id: number;
+  name: string;
+  price: string;
+  image_url?: string;
+  categoryId: string;
+  extras: string[];
+};
+export async function editProduct({ data }: { data: TypeEditProduct }) {
+  const { error: errorEdit } = await supabase
+    .from("products")
+    .update({
+      name: data.name,
+      category_id: data.categoryId,
+      price: data.price,
+      ...(data.image_url&&{image_url: data.image_url}),
+    })
+    .eq("id", data.id);
+  if (errorEdit) {
+    message.error("حدث خطا في تعديل المنتج");
+  }
+
+  const { error: errorDelete } = await supabase
+    .from("product_extras")
+    .delete()
+    .eq("product_id", data.id);
+
+  if (errorDelete) {
+    message.error("حدث خطا في مسح الأضافات القديمة");
+  }
+
+  const insert = data.extras.map((e) => ({
+    product_id: data.id,
+    extra_id: Number(e),
+  }));
+  const { error: extraErr } = await supabase
+    .from("product_extras")
+    .insert(insert);
+
+  if (extraErr) throw extraErr;
   return;
 }
 
@@ -224,17 +249,34 @@ export async function updateAvailable({
   if (error) throw error;
   return data;
 }
-export async function addProduct(data: TypeInsertProduct) {
-  const { error } = await supabase.from("products").insert({
-    name: data.name,
-    price: data.price,
-    category_id: data.category_id,
-  });
+export async function addProduct(
+  data: TypeInsertProduct & { image_url: string },
+) {
+  const { data: res, error } = await supabase
+    .from("products")
+    .insert({
+      name: data.name,
+      price: data.price,
+      category_id: data.category_id,
+      image_url: data.image_url,
+    })
+    .select()
+    .single();
   if (error) throw error;
+  return res;
 }
 export async function removeProduct(id: number) {
   const { error } = await supabase.from("products").delete().eq("id", id);
   if (error) throw error;
+}
+export async function getProductById(id: number) {
+  const { data, error } = await supabase
+    .from("products")
+    .select("*,categories(*),extras(*)")
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
 }
 export async function addOffer(data: TypeInsertOffer) {
   const { error } = await supabase.from("offers").insert({
@@ -271,4 +313,31 @@ export async function addExtra(data: TypeInsertExtra) {
 export async function removeExtra(id: number) {
   const { error } = await supabase.from("extras").delete().eq("id", id);
   if (error) throw error;
+}
+
+export async function cloudinary_sign() {
+  const { data, error } = await supabase.functions.invoke("cloudinary-sign");
+  if (error) throw error;
+  return data;
+}
+
+export async function uploadCloudinary({ file }: { file: File | null }) {
+  if (!file) return;
+
+  const sig = await cloudinary_sign();
+  const formData = new FormData();
+  formData.append("file", file);
+  formData.append("api_key", sig.api_key);
+  formData.append("timestamp", sig.timestamp);
+  formData.append("signature", sig.signature);
+  formData.append("asset_folder", sig.asset_folder);
+  formData.append("upload_preset", sig.upload_preset);
+  const res = await fetch(
+    `https://api.cloudinary.com/v1_1/${sig.cloud_name}/image/upload`,
+    { method: "POST", body: formData },
+  );
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+
+  return data;
 }

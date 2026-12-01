@@ -26,22 +26,22 @@ export default function Header() {
         >
           {profile?.description}
         </motion.h2>
-      <ul className="">
-        <li className="text-white text-[12px]">
-          رقم التليفون : {profile?.phone}
-        </li>
-        {profile?.status ? (
-          <li className="text-white text-[10px] shrink-0 bg-green-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
-            مفتوح الان
-            <span className="w-1 h-1 bg-green-300 animate-ping block rounded-full"></span>{" "}
+        <ul className="">
+          <li className="text-white text-[12px]">
+            رقم التليفون : {profile?.phone}
           </li>
-        ) : (
-          <li className="text-white text-[10px] shrink-0 bg-red-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
-            مغلق
-            <span className="w-1 h-1 bg-red-300 block animate-ping rounded-full"></span>{" "}
-          </li>
-        )}
-      </ul>
+          {profile?.status ? (
+            <li className="text-white text-[10px] shrink-0 bg-green-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
+              مفتوح الان
+              <span className="w-1 h-1 bg-green-300 animate-ping block rounded-full"></span>{" "}
+            </li>
+          ) : (
+            <li className="text-white text-[10px] shrink-0 bg-red-700 py-0.5 px-2 mt-1 flex items-center gap-2 rounded-full w-fit">
+              مغلق
+              <span className="w-1 h-1 bg-red-300 block animate-ping rounded-full"></span>{" "}
+            </li>
+          )}
+        </ul>
       </div>
     </div>
   );

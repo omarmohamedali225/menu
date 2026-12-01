@@ -9,13 +9,15 @@ import {
   addExtra,
   addOffer,
   addProduct,
-  edit,
+  editExtras,
+  editProduct,
   fetchAllMenu,
   fetchCategories,
   fetchExtras,
   fetchMenu,
   fetchOffers,
   fetchProfile,
+  getProductById,
   removeCategory,
   removeExtra,
   removeOffer,
@@ -25,6 +27,7 @@ import {
   updateName,
   updatePrice,
   updateProfile,
+  uploadCloudinary,
 } from "./api";
 import { message } from "antd";
 import type {
@@ -186,6 +189,39 @@ export function useAvailable(tableRefresh?: keys) {
   });
 }
 
+type TypeEditProduct = {
+  id: number;
+  name: string;
+  price: string;
+  categoryId: string;
+  extras: string[];
+};
+
+export function useEditProduct() {
+  const qc = useQueryClient();
+  const tenantId = useTenantId();
+
+  return useMutation({
+    mutationFn: async ({
+      file,
+      ...data
+    }: TypeEditProduct & { file: File | null }) => {
+      let image_url: string | undefined;
+
+      if (file) {
+        const res = await uploadCloudinary({ file });
+        image_url = res.public_id;
+      }
+
+      return editProduct({ data: { ...data, ...(image_url && {image_url}) } });
+    },
+    onError: () => message.error("حصل خطأ في التحديث"),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["products", tenantId] });
+      message.success("تم التغير");
+    },
+  });
+}
 export function useEditName() {
   const qc = useQueryClient();
   const tenantId = useTenantId();
@@ -240,7 +276,7 @@ export function useEdit() {
   const tenantId = useTenantId();
 
   return useMutation({
-    mutationFn: (data: TypeEdit) => edit({ data: data }),
+    mutationFn: (data: TypeEdit) => editExtras({ data: data }),
     onError: () => message.error("حصل خطا"),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["products", tenantId] });
@@ -253,7 +289,18 @@ export function useAddProduct() {
   const tenantId = useTenantId();
 
   return useMutation({
-    mutationFn: (data: TypeInsertProduct) => addProduct(data),
+    mutationFn: async ({
+      file,
+      ...data
+    }: TypeInsertProduct & { file: File | null }) => {
+      let image_url = null;
+      if (file) {
+        const res = await uploadCloudinary({ file });
+        image_url = res.public_id;
+      }
+
+      return addProduct({ image_url, ...data });
+    },
     onError: () => message.error("حصل خطا في الاضافة اعد المحاولة"),
     onSuccess: async () => {
       await qc.invalidateQueries({ queryKey: ["products", tenantId] });
@@ -272,6 +319,16 @@ export function useRemoveProduct() {
       await qc.invalidateQueries({ queryKey: ["products", tenantId] });
       message.success("تم حذف المنتج بنجاح");
     },
+  });
+}
+export function useGetProductById(id: number) {
+  const tenantId = useTenantId();
+
+  return useQuery({
+    queryFn: () => getProductById(id),
+    queryKey: ["product", tenantId, id],
+    enabled: !!id,
+    staleTime: 60 * 60 * 1000, //cache 1 hour
   });
 }
 

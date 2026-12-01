@@ -6,13 +6,11 @@ export default memo(function InputSearch({
 }: {
   onSearch: (s: string) => void;
 }) {
-  console.log('search')
   return (
     <Input
       placeholder="بحث باسم الصنف"
       className="w-50!"
       onChange={(e) => {
-        console.log(e.currentTarget.value)
         onSearch(e.currentTarget.value)}}
     />
   );
