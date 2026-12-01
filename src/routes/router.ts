@@ -12,7 +12,6 @@ import NotFound from "@/pages/NotFound";
 import AllMenu from "@/pages/AllMenu";
 import Favorite from "@/pages/Favorite";
 import GuestGuards from "@/guards/GuestGuards";
-import Register from "@/pages/auth/Register";
 import Login from "@/pages/auth/Login";
 import AddProduct from "@/pages/AddProduct";
 import EditProduct from "@/pages/EditProduct";
@@ -48,10 +47,10 @@ export const router = createBrowserRouter([
   {
     Component: GuestGuards,
     children: [
-      {
-        path: "/register",
-        Component: Register,
-      },
+      // {
+      //   path: "/register",
+      //   Component: Register,
+      // },
       {
         path: "/",
         Component: Login,
