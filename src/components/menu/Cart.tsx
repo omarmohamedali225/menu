@@ -91,8 +91,8 @@ export default function Cart() {
         price: p.price,
         detail: p.extras
           .map((e) => {
-            const qty = p.extra?.find((q) => q.extraId === e.id)?.qty;
-            return `${NumberAr(qty)} ${e.name} - لكل طبق بمعدل ${NumberAr(qty ?? 0 * p.quantity)} اضافة`;
+            const qty = p.extra?.find((q) => q.extraId === e.id)?.qty ?? 1;
+            return `${NumberAr(qty)} ${e.name} - لكل طبق بمعدل ${qty * p.quantity}`;
           })
           .join("، "),
       })),

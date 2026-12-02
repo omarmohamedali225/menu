@@ -101,7 +101,6 @@ export default function Navbar() {
             </ul>
           </div>
           <div className="space-x-1 hidden md:flex">
-            {/* <Button text={t("btnChangeLocal")} onClick={handleLocal} /> */}
             <Link
               to={`https://wa.me/+2${profile?.phone}`}
               target="_blank"
@@ -128,7 +127,7 @@ export default function Navbar() {
           <div className="space-x-1 flex md:hidden">
             {/* <Button text={t("btnChangeLocal")} onClick={handleLocal} /> */}
             <Link
-              to={"/"}
+              to={`https://wa.me/+2${profile?.phone}`}
               className="flex items-center gap-1 text-[13px] border border-[#ECEEF1] hover:bg-[#ECEEF1] transition-colors py-1 px-2 rounded-md"
             >
               <FaWhatsapp size={17} className="text-primary" />
@@ -152,4 +151,3 @@ export default function Navbar() {
     </div>
   );
 }
-
