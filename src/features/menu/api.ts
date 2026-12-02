@@ -4,8 +4,9 @@ import type { QueryData } from "@supabase/supabase-js";
 const productFeatured = (tenantId: string, categoryKey: string) => {
   let q = supabase
     .from("products")
-    .select("*,categories(*),extras(*)", { count: "estimated" })
-    .eq("tenant_id", tenantId);
+    .select("*,categories!inner(*),extras(*)", { count: "estimated" })
+    .eq("tenant_id", tenantId)
+    .eq("categories.is_available", true);
   if (categoryKey && categoryKey !== "all") {
     q = q.eq("category_id", categoryKey);
   }

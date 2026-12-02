@@ -8,6 +8,7 @@ import { Link, useLocation } from "react-router";
 import { FaHeart, FaWhatsapp } from "react-icons/fa";
 import MenuMobile from "../MenuMobile";
 import { Home, LucideLayoutDashboard } from "lucide-react";
+import MobileNav_v2 from "../MobileNav_v2";
 
 export default function Navbar() {
   const { handlerOpen } = useCart();
@@ -25,7 +26,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex gap-2 items-center">
             <MenuMobile profileName={profile?.name ?? ""} />
-
+            <MobileNav_v2 />
             <motion.img
               animate={{ rotate: 360 }}
               transition={{
@@ -102,7 +103,7 @@ export default function Navbar() {
           <div className="space-x-1 hidden md:flex">
             {/* <Button text={t("btnChangeLocal")} onClick={handleLocal} /> */}
             <Link
-              to={"https://wa.me/" + profile?.phone}
+              to={`https://wa.me/+2${profile?.phone}`}
               target="_blank"
               className="flex items-center gap-1 text-[13px] border border-[#ECEEF1] hover:bg-[#ECEEF1] transition-colors py-1 px-2 rounded-md"
             >
@@ -151,3 +152,4 @@ export default function Navbar() {
     </div>
   );
 }
+

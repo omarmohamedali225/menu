@@ -129,7 +129,7 @@ export default function Details({
             <div className="mb-3 flex items-baseline justify-between">
               <h2 className="text-sm font-bold text-amber-800">الإضافات</h2>
               <span className="text-xs text-gray-500">
-                السعر لكل طبق · الكمية {NumberAr(quantity)}
+                تحسب الأضافه لكل طبق · الكمية {NumberAr(quantity)}
               </span>
             </div>
 

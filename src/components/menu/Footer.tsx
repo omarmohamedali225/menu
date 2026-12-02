@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa";
 export default function Footer() {
   const { data: profile } = useProfile();
   return (
-    <div className="bg-primary mt-3 p-4">
+    <div className="bg-primary mt-3 p-4 pb-25 md:pb-4">
       <div className="flex gap-2 items-center">
         <motion.img
           animate={{ rotate: 360 }}

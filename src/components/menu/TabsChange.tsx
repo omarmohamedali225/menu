@@ -23,21 +23,15 @@ export default function TabsChange() {
   const CategoryName = useMemo(() => {
     return data.find((e) => e.key === select)?.label ?? "";
   }, [select, data]);
+
   return (
     <div>
-      {/* <div className="flex justify-between py-4 z-10">
-        <h1 className="font-bold">تسوق حسب القسم</h1>{" "}
-        <Link to={"menu/"} className="font-bold text-sm">
-          عرض الكل ({data.length ?? 0}){" "}
-        </Link>{" "}
-      </div> */}
       {data && (
         <Tabs
           activeKey={select ? select : data[0]?.key}
           // onTabClick={HandleTapClick}
           onTabClick={(e) => {
             setSelect(e);
-            console.log(e);
           }}
           items={data}
           direction="rtl"

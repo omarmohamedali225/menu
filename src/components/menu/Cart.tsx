@@ -92,7 +92,7 @@ export default function Cart() {
         detail: p.extras
           .map((e) => {
             const qty = p.extra?.find((q) => q.extraId === e.id)?.qty;
-            return `${NumberAr(qty)} ${e.name}`;
+            return `${NumberAr(qty)} ${e.name} - لكل طبق بمعدل ${NumberAr(qty ?? 0 * p.quantity)} اضافة`;
           })
           .join("، "),
       })),
@@ -113,7 +113,7 @@ export default function Cart() {
       (note?.trim() ? `*ملاحظة:* ${note.trim()}\n` : "") +
       `\n${rows}\n\n` +
       `*الإجمالي: ${totalPrice} جنيه*\n\n` +
-      `نرجو تأكيد العنوان وتكلفة التوصيل. شكرًا لكم 🌷`;
+      `عايز تأكيد علي الاوردر شكرا. 🌷`;
 
     const phone = "+2" + profile?.phone;
     const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
@@ -250,7 +250,7 @@ export default function Cart() {
               ) : (
                 <div className="px-5 py-4">
                   <p className="text-sm md:text-lg text-amber-700/60">
-                    العربية فاضية يصحبي هتشوف اية بس روح اتسوق وتعالي
+                    العربية فاضية اتسوق العروض والمنتجات الاول
                   </p>
                 </div>
               )}
@@ -279,6 +279,8 @@ export default function Cart() {
               {
                 required: true,
                 message: "اسمك مطلوب",
+                min: 2,
+                type: "string",
               },
             ]}
           >
@@ -290,7 +292,9 @@ export default function Cart() {
             rules={[
               {
                 required: true,
-                message: "العنوان مطلوب",
+                message: "اكتب عنوانك بالتفصيل",
+                min: 10,
+                type: "string",
               },
             ]}
           >
@@ -298,9 +302,9 @@ export default function Cart() {
           </Form.Item>
           <Form.Item
             label={
-              <span>
+              <p>
                 ملاحظة <span className="text-gray-400 text-xs">(اختياري)</span>
-              </span>
+              </p>
             }
             name={"note"}
           >
