@@ -1,4 +1,12 @@
-import { BadgePercent, Home, Layers, Package, Plus, PlusCircle } from "lucide-react";
+import {
+  BadgePercent,
+  Home,
+  Layers,
+  Package,
+  Plus,
+  PlusCircle,
+  Settings,
+} from "lucide-react";
 import { ListItem } from "../ListItem";
 import { useDrawer } from "@/contexts/OpenDrawer";
 import { motion } from "motion/react";
@@ -47,6 +55,13 @@ const pages = [
     title: "العروض",
     icon: <BadgePercent />,
   },
+  {
+    id: crypto.randomUUID(),
+    url: "/dashboard/settings",
+    slug: "settings",
+    title: "الإعدادات",
+    icon: <Settings />,
+  },
   // {
   //   id: 6,
   //   url: "/dashboard/settings",
@@ -61,13 +76,6 @@ export function Drawer() {
   const screens = Grid.useBreakpoint();
   const { data: profile, isLoading: loadProfile } = useProfile();
 
-  // useEffect(() => {
-  //   if (screens.md) {
-  //     handlerOpen();
-  //   } else {
-  //     handlerClose();
-  //   }
-  // }, [handlerOpen, handlerClose, screens]);
 
   return (
     <>

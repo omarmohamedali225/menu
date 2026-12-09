@@ -6,8 +6,11 @@ import { Avatar, Dropdown, Flex } from "antd";
 import { Menu } from "lucide-react";
 import { useEffect } from "react";
 import { Outlet } from "react-router";
+import ActivateProfile from "../ActiveProfile";
 
 export default function DashLayout() {
+  const { data: profile } = useProfile();
+  const isActive = Boolean(profile?.name?.trim() && profile?.phone?.trim());
   return (
     <Flex>
       <DrawerContext>
@@ -15,7 +18,10 @@ export default function DashLayout() {
         <div className="w-[calc(100%-240px)] max-md:w-full! mr-auto">
           <NavDash />
           <div className="mt-17.25"></div>
+          {isActive?
+          
           <Outlet />
+        :<ActivateProfile/>}
         </div>
       </DrawerContext>
     </Flex>

@@ -1,12 +1,15 @@
 import { useProfile } from "@/features/menu/hooks";
 import { motion } from "motion/react";
+import { ImageURL } from "../../../constant";
 
 export default function Header() {
   const { data: profile } = useProfile();
   return (
     <div className="relative select-none">
       <img
-        src="https://res.cloudinary.com/dxmadjdfe/image/upload/v1796007093/pexels-djavvadi-7160695.webp"
+        src={`${ImageURL}${profile?.avatar_url}`}
+        fetchPriority="high"
+        decoding="async"
         className="aspect-12/4 md:aspect-12/3 h-auto rounded-2xl object-cover"
       />
       <div className="absolute inset-0 bg-linear-to-r from-transparent from-10% to-black/50 rounded-2xl flex justify-center flex-col px-5 md:px-10 items-start">

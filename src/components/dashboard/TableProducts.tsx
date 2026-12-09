@@ -154,12 +154,17 @@ export default function TableProducts() {
         dataIndex: "extra",
         key: "extra",
         width: 100,
-        render: (_: unknown, p: Type) =>
-          p.countExtra > 0 && (
-            <span className="select-none rounded-full px-1 bg-amber-100 text-[10px] font-bold">
-              {p.countExtra} اضافة
-            </span>
-          ),
+        render: (_: unknown, p: Type) => (
+          <span className="select-none rounded-full px-1 bg-amber-100 text-[10px] font-bold">
+            {p.countExtra > 0 ? p.countExtra + " أضافات" : "غير متوفر"}
+          </span>
+        ),
+        // p.countExtra > 0 ? (
+        // ) : (
+        //   <span className="select-none rounded-full px-1 bg-amber-100 text-[10px] font-bold">
+        //     {p.countExtra} أضافات
+        //   </span>
+        // ),
       },
       {
         title: "الحالة",
@@ -216,7 +221,7 @@ export default function TableProducts() {
                   removeProduct(p.id);
                 }
                 if (e.key === "3") {
-                navigate('edit/'+p.id)
+                  navigate("edit/" + p.id);
                 }
               },
             }}
@@ -263,7 +268,6 @@ export default function TableProducts() {
             showSizeChanger: true,
             pageSizeOptions: [10, 20, 30, 40, 50],
             locale: { items_per_page: "/ منتجات" },
-            // showTotal: (total, range) => `${range[0]}:${range[1]}من${total}`,
           }}
           loading={tableLoad}
           dataSource={data}
@@ -271,8 +275,8 @@ export default function TableProducts() {
           size="small"
           classNames={{
             root: "w-full min-h-75! mt-10 relative",
-            header: { cell: "border border-gray-200" },
-            body: { cell: "w-fit bg-gray-100 border border-gray-200" },
+            header: { cell: "border border-gray-200 bg-gray-200!" },
+            body: { cell: "w-fit bg-gray-100 border border-gray-300" },
             pagination: {
               root: "absolute -top-12 left-0",
               item: "bg-gray-200 [&_svg]:rotate-180",

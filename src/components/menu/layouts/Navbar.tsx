@@ -1,5 +1,5 @@
 import { useCart } from "@/contexts/CartContext";
-import { ShoppingCart } from "lucide-react";
+import { BadgePercent, ShoppingCart } from "lucide-react";
 import { motion } from "motion/react";
 import { useCartStorage } from "@/hooks/useCartStorage";
 import { NumberAr } from "@/helpers/helper";
@@ -44,7 +44,7 @@ export default function Navbar() {
                 {profile?.name}
               </h1>
               <p className="font-medium truncate text-[9px] md:text-[11px] text-gray-500">
-                أشهى الأكلات المصرية الطازجة.
+                {profile?.slogan}
               </p>
             </div>
           </div>
@@ -80,6 +80,22 @@ export default function Navbar() {
                 >
                   <LucideLayoutDashboard size={12} />
                   كافة المنتجات
+                </Link>
+              </li>
+              <li className="relative">
+                {url === "offers" && (
+                  <motion.div
+                    layoutId="underline"
+                    className="absolute w-full -bottom-1 h-0.5 bg-[#B5122B] rounded-2xl"
+                    transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                  />
+                )}
+                <Link
+                  to={"/" + profile?.id + "/offers"}
+                  className="text-sm flex items-center gap-1"
+                >
+                  <BadgePercent size={12} />
+                  العروض
                 </Link>
               </li>
               <li className="relative">

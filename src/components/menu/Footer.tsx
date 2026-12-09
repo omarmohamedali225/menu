@@ -24,7 +24,7 @@ export default function Footer() {
             {profile?.name}
           </h1>
           <p className="font-medium truncate text-[9px] md:text-[11px] text-gray-500">
-            أشهى الأكلات المصرية الطازجة.
+            {profile?.slogan}
           </p>
         </div>
         <ul className="flex gap-2">

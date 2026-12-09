@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import type {
+  TypeEditProfile,
   TypeInsertCategory,
   TypeInsertExtra,
   TypeInsertOffer,
@@ -122,14 +123,15 @@ export async function fetchProfile(userId: string) {
   if (error) throw error;
   return data;
 }
-export async function updateProfile(
-  tenantId: string,
-  name: string,
-  phone: string,
-) {
+export async function updateProfile(tenantId: string, data: TypeEditProfile) {
   const { error } = await supabase
     .from("profiles")
-    .update({ name, phone })
+    .update({
+      name: data.name,
+      phone: data.phone,
+      slogan: data.slogan,
+      description: data.description,
+    })
     .eq("id", tenantId);
   if (error) throw error;
   return;
@@ -192,7 +194,7 @@ export async function editProduct({ data }: { data: TypeEditProduct }) {
       name: data.name,
       category_id: data.categoryId,
       price: data.price,
-      ...(data.image_url&&{image_url: data.image_url}),
+      ...(data.image_url && { image_url: data.image_url }),
     })
     .eq("id", data.id);
   if (errorEdit) {

@@ -9,7 +9,7 @@ import { Button, Form, Input, Select, Upload } from "antd";
 import { useEffect, useState } from "react";
 import { FaCartPlus } from "react-icons/fa";
 import { useParams } from "react-router";
-import { ImageURL } from "./../../constant/index";
+import { ImageURL } from "../../../constant/index";
 
 interface previewCard {
   img: File | string | null;
@@ -53,8 +53,12 @@ export default function EditProduct() {
 
   return (
     <div className="p-4">
-      <h1>تعديل منتج <b>{product?.name}</b></h1>
-      <h3 className="text-sm text-mute">تعديل المنتج لايف تسهل عليك رؤية العرض</h3>
+      <h1>
+        تعديل منتج <b>{product?.name}</b>
+      </h1>
+      <h3 className="text-sm text-mute">
+        تعديل المنتج لايف تسهل عليك رؤية العرض
+      </h3>
       <div className="md:flex gap-2 items-center mt-5 md:mt-0">
         <ItemFake
           img={newImage ?? product?.image_url ?? null}
@@ -109,11 +113,7 @@ export default function EditProduct() {
               },
             ]}
           >
-            <Input
-              id="name"
-              placeholder="كفته او كوارع مثلا"
-              
-            />
+            <Input id="name" placeholder="كفته او كوارع مثلا" />
           </Form.Item>
           <Form.Item
             name={"category"}
@@ -147,7 +147,6 @@ export default function EditProduct() {
                 label: e.name,
                 value: e.id,
               }))}
-              
               mode="multiple"
             />
           </Form.Item>

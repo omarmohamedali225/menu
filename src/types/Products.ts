@@ -24,11 +24,11 @@ export type TypeInsertOffer = Database["public"]["Tables"]["offers"]["Insert"];
 export type TypeInsertCategory =
   Database["public"]["Tables"]["categories"]["Insert"];
 export type TypeInsertExtra = Database["public"]["Tables"]["extras"]["Insert"];
-
-
+export type TypeEditProfile =
+  Database["public"]["Tables"]["profiles"]["Update"];
 
 export type CreateOrderArgs =
-  Database["public"]["Functions"]["create_order"]["Args"]
+  Database["public"]["Functions"]["create_order"]["Args"];
 
 export interface CartType {
   type: "product" | "offer";
@@ -40,7 +40,7 @@ export interface CartType {
 export type ProductRowCart = CartType & {
   type: "product";
   price: number;
-  unitPrice:number;
+  unitPrice: number;
   item?: ProductWithCategories;
   extras: ProductWithCategories["extras"];
 };

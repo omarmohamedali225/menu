@@ -80,7 +80,7 @@ export async function fetchProducts(
 const categories = (tenantId: string) =>
   supabase
     .from("categories")
-    .select("*")
+    .select("*,products!inner(id)")
     .eq("tenant_id", tenantId)
     .order("sort_order", { ascending: true })
     .order("id", { ascending: true });

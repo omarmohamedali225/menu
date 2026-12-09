@@ -1,4 +1,4 @@
-import { Home, LucideLayoutDashboard, Menu } from "lucide-react";
+import { BadgePercent, Home, LucideLayoutDashboard, Menu } from "lucide-react";
 import { FaHeart } from "react-icons/fa";
 import { MdKeyboardArrowLeft } from "react-icons/md";
 import { Link, useParams } from "react-router";
@@ -92,6 +92,24 @@ export default function MenuMobile({ profileName }: { profileName: string }) {
                       color="white"
                     />
                     أصناف
+                  </div>
+                  <MdKeyboardArrowLeft />
+                </Link>
+              </li>
+              <hr className="text-gray-300" />
+              <li className={"hover:bg-[#F1F1F3] p-2"}>
+                <Link
+                  to={"/" + tenantId + "/offers"}
+                  onClick={() => setOpen(false)}
+                  className="flex justify-between text-primary! items-center"
+                >
+                  <div className="flex gap-2 item-center font-main">
+                    <BadgePercent
+                      size={27}
+                      className="bg-[#2BA449] p-1 rounded"
+                      color="white"
+                    />
+                    العروض
                   </div>
                   <MdKeyboardArrowLeft />
                 </Link>

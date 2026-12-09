@@ -31,6 +31,7 @@ import {
 } from "./api";
 import { message } from "antd";
 import type {
+  TypeEditProfile,
   TypeInsertCategory,
   TypeInsertExtra,
   TypeInsertOffer,
@@ -112,10 +113,10 @@ export function useUpdateProfile() {
   const tenantId = useTenantId();
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ name, phone }: { name: string; phone: string }) =>
-      updateProfile(tenantId, name, phone),
+    mutationFn: ({ data }: { data: TypeEditProfile }) =>
+      updateProfile(tenantId, data),
     onError: () => message.error("حصل خطا جرب تاني"),
-    onSuccess: (_, { name, phone }) => {
+    onSuccess: (_, { data }) => {
       qc.invalidateQueries({ queryKey: ["profile", tenantId] });
       message.success("المنيو جاهز الان");
 
@@ -126,9 +127,9 @@ export function useUpdateProfile() {
       });
 
       sendTelegram(
-        `🍽 <b>سيستم اتفعل</b>\n` +
-          `الاسم: ${name}\n` +
-          `رقم الهاتف: ${phone}\n` +
+        `🍽 <b>في شخص عمل تحديث للمنيو</b>\n` +
+          `الاسم: ${data.name??'غير معرف'}\n` +
+          `رقم الهاتف: ${data.phone ?? "غير معرف"}\n` +
           `وقت التفعيل: ${time}`,
       );
     },
@@ -213,7 +214,9 @@ export function useEditProduct() {
         image_url = res.public_id;
       }
 
-      return editProduct({ data: { ...data, ...(image_url && {image_url}) } });
+      return editProduct({
+        data: { ...data, ...(image_url && { image_url }) },
+      });
     },
     onError: () => message.error("حصل خطأ في التحديث"),
     onSuccess: () => {

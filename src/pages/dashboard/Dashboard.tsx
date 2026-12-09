@@ -14,10 +14,10 @@ import {
   useExtras,
   useOffer,
   useProfile,
-  useUpdateProfile,
 } from "@/features/dashboard/hooks";
 import { useMemo, useState } from "react";
-import { Button, Form, Input, message } from "antd";
+import { Button, message } from "antd";
+import { Link } from "react-router";
 
 export default function Dashboard() {
   const { data: menu, isLoading: productsLoad } = useAllMenu();
@@ -97,9 +97,6 @@ export default function Dashboard() {
 
   const [copy, setCopy] = useState(false);
 
-  const isActive = profile?.name !== null && profile?.phone !== null;
-
-  if (!isActive) <ActivateProfileForm />;
   return (
     <div className="p-4 space-y-10">
       <div className="flex items-center justify-between mt-4">
@@ -110,7 +107,6 @@ export default function Dashboard() {
           </h2>
         </div>
       </div>
-      {/* تفعيل */}
 
       {/* shorts */}
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 z-10">
@@ -118,7 +114,9 @@ export default function Dashboard() {
           <CartHeader key={d.id} data={d} />
         ))}
       </div>
-
+      <Link to={window.location.origin + "/" + profile?.id}>
+        <Button className="mb-4">فتح المنيو</Button>
+      </Link>
       <div
         className="bg-white hover:-translate-y-1 transition-transform shadow border border-gray-200 rounded-lg max-w-sm p-4 cursor-copy"
         onClick={() => {
@@ -141,52 +139,4 @@ export default function Dashboard() {
   );
 }
 
-function ActivateProfileForm() {
-  const { data: profile } = useProfile();
-  const { mutate: updateProfile, isPending: loadUpdateProfile } =
-    useUpdateProfile();
-  return (
-    <div className="flex p-5! flex-col bg-white hover:-translate-y-1 transition-transform rounded-lg shadow border border-gray-200">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-[12px] text-mute">كمل خطوات تفعيل المنيو</h1>
-          <h2 className="text-2xl font-bold text-primary"></h2>
-          <Form
-            layout="vertical"
-            className="mt-4!"
-            initialValues={{
-              name: profile?.name ?? "",
-              phone: profile?.phone ?? "",
-            }}
-            onFinish={(val) => {
-              updateProfile({ name: val.name, phone: val.phone });
-            }}
-          >
-            <Form.Item
-              label={"اسم المنيو"}
-              name={"name"}
-              rules={[{ required: true, message: "مطلوب" }]}
-              extra="ده هيظهر للمستخدم كعنوان خاص بيك"
-            >
-              <Input placeholder="المستعار" />
-            </Form.Item>
-            <Form.Item
-              label={"رقم الهاتف"}
-              name="phone"
-              rules={[{ required: true, message: "مطلوب" }]}
-              extra="رقم الهاتف بنستخدمه عشان نحول العملاء للواتس اب الخاص بيك"
-            >
-              <Input placeholder="01*" />
-            </Form.Item>
-            <Button htmlType="submit" disabled={loadUpdateProfile}>
-              تفعيل
-              {loadUpdateProfile && (
-                <span className="w-4 h-4 border-2 border-l-transparent block rounded-full animate-spin"></span>
-              )}
-            </Button>
-          </Form>
-        </div>
-      </div>
-    </div>
-  );
-}
+

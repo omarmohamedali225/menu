@@ -1,20 +1,22 @@
 import AuthGuards from "@/guards/AuthGuards";
 import DashboardLayout from "@/components/dashboard/layouts/DashLayout";
 import RootLayout from "@/components/menu/layouts/RootLayout";
-import Categories from "@/pages/Categories";
-import Dashboard from "@/pages/Dashboard";
-import Extras from "@/pages/Extras";
+import Categories from "@/pages/dashboard/Categories";
+import Dashboard from "@/pages/dashboard/Dashboard";
+import Extras from "@/pages/dashboard/Extras";
 import Menu from "@/pages/Menu";
-import Offers from "@/pages/Offers";
-import Products from "@/pages/Products";
+import Offers from "@/pages/dashboard/Offers";
+import Products from "@/pages/dashboard/Products";
 import { createBrowserRouter } from "react-router";
 import NotFound from "@/pages/NotFound";
 import AllMenu from "@/pages/AllMenu";
 import Favorite from "@/pages/Favorite";
 import GuestGuards from "@/guards/GuestGuards";
 import Login from "@/pages/auth/Login";
-import AddProduct from "@/pages/AddProduct";
-import EditProduct from "@/pages/EditProduct";
+import AddProduct from "@/pages/dashboard/AddProduct";
+import EditProduct from "@/pages/dashboard/EditProduct";
+import MenuOffers from "@/pages/MenuOffers";
+import Settings from "@/pages/dashboard/Settings";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +26,7 @@ export const router = createBrowserRouter([
       { index: true, Component: Menu },
       { path: "menu", Component: AllMenu },
       { path: "favorite", Component: Favorite },
+      { path: "offers", Component: MenuOffers },
     ],
   },
   {
@@ -40,6 +43,7 @@ export const router = createBrowserRouter([
           { path: "categories", Component: Categories },
           { path: "extras", Component: Extras },
           { path: "offers", Component: Offers },
+          { path: "settings", Component: Settings },
         ],
       },
     ],

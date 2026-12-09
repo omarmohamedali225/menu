@@ -1,4 +1,4 @@
-import { Home, LucideLayoutDashboard, ShoppingCart } from "lucide-react";
+import { BadgePercent, Home, LucideLayoutDashboard, ShoppingCart } from "lucide-react";
 import { FaHeart } from "react-icons/fa";
 import { Link, useLocation, useParams } from "react-router";
 import { motion } from "motion/react";
@@ -10,13 +10,19 @@ const navItems = [
     id: 1,
     name: "الرئيسية",
     icon: <Home size={19} color="#0678EA" />,
-    url: "",
+    url: "/",
   },
   {
     id: 2,
     name: "أصناف",
     icon: <LucideLayoutDashboard size={19} color="#2BA449" />,
     url: "menu",
+  },
+  {
+    id: 5,
+    name: "العروض",
+    icon: <BadgePercent size={19} color="#2BA449" />,
+    url: "offers",
   },
   {
     id: 4,
@@ -39,13 +45,16 @@ export default function MobileNav_v2() {
   const { handlerOpen } = useCart();
   const { data } = useCartStorage();
 
-  const uri = pathname.split("/")[2];
+  const uri = pathname.split("/")[2] || '/';
+
+
   return (
     <div className="fixed bottom-3 left-[50%] translate-x-[-50%] w-[90%] md:hidden">
       <ul className="flex justify-around items-center px-2 py-1 bg-white text-primary border border-gray-300 rounded-2xl">
         {navItems.map((e) =>
           !e.callback ? (
             <Link
+              key={e.id}
               to={"/" + tenantId + "/" + e.url}
               className="text-sm flex items-center justify-center flex-col gap-1"
             >
@@ -72,7 +81,7 @@ export default function MobileNav_v2() {
             </Link>
           ) : (
             <li
-            onClick={handlerOpen}
+              onClick={handlerOpen}
               key={e.id}
               className="z-10 cursor-pointer font-bold relative flex flex-col items-center"
             >

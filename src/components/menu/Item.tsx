@@ -10,7 +10,7 @@ import { useCartStorage } from "@/hooks/useCartStorage";
 import { NumberAr } from "@/helpers/helper";
 import { FaCartPlus } from "react-icons/fa";
 // import type { CartType } from "@/types/Products";
-import { ImageURL } from './../../../constant/index';
+import { ImageURL } from "./../../../constant/index";
 
 export default function Item({ product }: { product: ProductWithCategories }) {
   // const { t } = useTranslation();
@@ -40,12 +40,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         }}
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
-        // viewport={{ once: true }}
-        // style={{
-        //   backgroundColor: !product.is_available
-        //     ? "oklch(88.5% 0.062 18.334)"
-        //     : "",
-        // }}
+        viewport={{ once: true }}
         className="bg-white flex flex-col rounded-2xl select-none group border border-gray-200 border-primary-100 hover:translate-0.5 transition-transform shadow"
       >
         {!product.image_url ? (
@@ -69,7 +64,8 @@ export default function Item({ product }: { product: ProductWithCategories }) {
             <img
               src={`${ImageURL}${product.image_url}`}
               className="w-full h-full aspect-square object-cover transition-transform"
-              alt={"image-"+product?.name}
+              alt={"image-" + product?.name}
+              loading="lazy"
             />
             <div className="w-full h-full border"></div>
             {!product.is_available && (
@@ -111,7 +107,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
                   setSelectProduct(product);
                   addEventModal();
                 }}
-                className="float-end min-w-6 w-max h-6 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
+                className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
               >
                 <FaCartPlus size={15} />
               </button>
@@ -129,7 +125,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
                     extra: [],
                   });
                 }}
-                className="float-end min-w-6 w-max h-6 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
+                className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
               >
                 {/* {exist?.quantity ? (
                   "اتضاف منه " + NumberAr(exist?.quantity)

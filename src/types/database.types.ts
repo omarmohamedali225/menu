@@ -24,6 +24,7 @@ export type Database = {
           sort_order: number
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -53,6 +54,7 @@ export type Database = {
           price: number
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -81,6 +83,7 @@ export type Database = {
           tenant_id: string
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -101,97 +104,13 @@ export type Database = {
         }
         Relationships: []
       }
-      order_items: {
-        Row: {
-          detail: string
-          extras: Json
-          id: number
-          kind: string
-          name: string
-          order_id: number
-          price: number
-          qty: number
-        }
-        Insert: {
-          detail?: string
-          extras?: Json
-          id?: never
-          kind: string
-          name: string
-          order_id: number
-          price: number
-          qty: number
-        }
-        Update: {
-          detail?: string
-          extras?: Json
-          id?: never
-          kind?: string
-          name?: string
-          order_id?: number
-          price?: number
-          qty?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "order_items_order_id_fkey"
-            columns: ["order_id"]
-            isOneToOne: false
-            referencedRelation: "orders"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      orders: {
-        Row: {
-          address: string | null
-          created_at: string
-          customer_name: string | null
-          id: number
-          note: string | null
-          phone: string | null
-          status: string
-          tenant_id: string
-          total: number
-        }
-        Insert: {
-          address?: string | null
-          created_at?: string
-          customer_name?: string | null
-          id?: never
-          note?: string | null
-          phone?: string | null
-          status?: string
-          tenant_id: string
-          total?: number
-        }
-        Update: {
-          address?: string | null
-          created_at?: string
-          customer_name?: string | null
-          id?: never
-          note?: string | null
-          phone?: string | null
-          status?: string
-          tenant_id?: string
-          total?: number
-        }
-        Relationships: [
-          {
-            foreignKeyName: "orders_tenant_id_fkey"
-            columns: ["tenant_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       product_extras: {
         Row: {
           extra_id: number
           product_id: number
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           extra_id: number
           product_id: number
@@ -231,6 +150,7 @@ export type Database = {
           price: string | null
           tenant_id: string
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -271,8 +191,10 @@ export type Database = {
           id: string
           name: string | null
           phone: string | null
+          slogan: string | null
           status: boolean
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -280,6 +202,7 @@ export type Database = {
           id: string
           name?: string | null
           phone?: string | null
+          slogan?: string | null
           status?: boolean
         }
         Update: {
@@ -289,6 +212,7 @@ export type Database = {
           id?: string
           name?: string | null
           phone?: string | null
+          slogan?: string | null
           status?: boolean
         }
         Relationships: []
