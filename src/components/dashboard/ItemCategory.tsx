@@ -3,13 +3,12 @@ import { Ellipsis } from "lucide-react";
 import { useMemo, useState } from "react";
 import AvailableSwitch from "./AvailableSwitch";
 import { useAllMenu, useRemoveCategory } from "@/features/dashboard/hooks";
-import type { TypeCategories } from "@/features/menu/api";
+import type { TypeCategories } from "@/features/dashboard/api";
 
 export default function ItemCategory({ data }: { data: TypeCategories }) {
   const { data: products, isLoading } = useAllMenu();
   const [item, setItem] = useState<TypeCategories | null>(null);
   const { mutate: removeCategory, isPending: loadRemove } = useRemoveCategory();
-
   const count = useMemo(() => {
     const c = new Map();
     const find = products?.filter((p) => p.categories?.id === data.id);
@@ -99,8 +98,10 @@ export default function ItemCategory({ data }: { data: TypeCategories }) {
             هل انت متأكد انك تريد حذف تصنيف <b>{item?.name}</b>
           </h1>
           <p>
-            التصنيف <b>{item?.is_available ? "مفعل" : "مش مفعل ولم يظهر للعملاء"}</b> يحتوي علي{" "}
-            {count.get(data.id)} {count.get(data.id) > 1 ? "منتجات" : "منتج"}
+            التصنيف{" "}
+            <b>{item?.is_available ? "مفعل" : "مش مفعل ولم يظهر للعملاء"}</b>{" "}
+            يحتوي علي {count.get(data.id)}{" "}
+            {count.get(data.id) > 1 ? "منتجات" : "منتج"}
           </p>
         </Modal>
       )}
