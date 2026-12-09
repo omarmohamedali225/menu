@@ -7,10 +7,16 @@ import { Menu } from "lucide-react";
 import { useEffect } from "react";
 import { Outlet } from "react-router";
 import ActivateProfile from "../ActiveProfile";
+import Spinner from "@/components/Spinner";
 
 export default function DashLayout() {
-  const { data: profile } = useProfile();
+  const { data: profile, isLoading } = useProfile();
   const isActive = Boolean(profile?.name?.trim() && profile?.phone?.trim());
+
+  if (isLoading) {
+    return <Spinner />;
+  }
+
   return (
     <Flex>
       <DrawerContext>
@@ -18,10 +24,7 @@ export default function DashLayout() {
         <div className="w-[calc(100%-240px)] max-md:w-full! mr-auto">
           <NavDash />
           <div className="mt-17.25"></div>
-          {isActive?
-          
-          <Outlet />
-        :<ActivateProfile/>}
+          {isActive ? <Outlet /> : <ActivateProfile />}
         </div>
       </DrawerContext>
     </Flex>
