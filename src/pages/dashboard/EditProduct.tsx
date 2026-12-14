@@ -5,11 +5,12 @@ import {
   useGetProductById,
 } from "@/features/dashboard/hooks";
 import { NumberAr } from "@/helpers/helper";
-import { Button, Form, Input, Select, Upload } from "antd";
+import { Button, Form, Input, Modal, Select, Upload } from "antd";
 import { useEffect, useState } from "react";
 import { FaCartPlus } from "react-icons/fa";
 import { useParams } from "react-router";
 import { ImageURL } from "../../../constant/index";
+import Spinner from "@/components/Spinner";
 
 interface previewCard {
   img: File | string | null;
@@ -23,7 +24,7 @@ export default function EditProduct() {
   const { data: product } = useGetProductById(Number(id));
   const { data: categories } = useCategories();
   const { data: extras } = useExtras();
-  const { mutate: mutateEditProduct, isPending: loadEdit } = useEditProduct();
+  const { mutate: mutateEditProduct, isPending: loadEdit,progress } = useEditProduct();
 
   const [form] = Form.useForm();
   const [newImage, setNewImage] = useState<File | null>(null);
@@ -185,6 +186,13 @@ export default function EditProduct() {
           </Button>
         </Form>
       </div>
+      {
+        <Modal open={loadEdit} closable={false} footer={false}>
+          <Spinner />
+          <h1 className="text-center">جاري تعديل المنتج</h1>
+          <p className="text-center">النسبة {progress} %</p>
+        </Modal>
+      }
     </div>
   );
 }
@@ -248,6 +256,7 @@ function ItemFake({ img, name, price, isExtras }: previewCard) {
           </div>
         </div>
       </div>
+      
     </div>
   );
 }

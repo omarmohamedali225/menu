@@ -9,6 +9,7 @@ import {
   addExtra,
   addOffer,
   addProduct,
+  cloudinary_sign,
   editExtras,
   editProduct,
   fetchAllMenu,
@@ -39,6 +40,7 @@ import type {
 } from "@/types/Products";
 import useTenantId from "@/hooks/useTenantId";
 import { sendTelegram } from "@/helpers/telegram";
+import { useState } from "react";
 
 export function useMenu(page: number, pageSize: number, search: string) {
   const tenantId = useTenantId();
@@ -128,7 +130,7 @@ export function useUpdateProfile() {
 
       sendTelegram(
         `🍽 <b>في شخص عمل تحديث للمنيو</b>\n` +
-          `الاسم: ${data.name??'غير معرف'}\n` +
+          `الاسم: ${data.name ?? "غير معرف"}\n` +
           `رقم الهاتف: ${data.phone ?? "غير معرف"}\n` +
           `وقت التفعيل: ${time}`,
       );
@@ -201,8 +203,8 @@ type TypeEditProduct = {
 export function useEditProduct() {
   const qc = useQueryClient();
   const tenantId = useTenantId();
-
-  return useMutation({
+  const [progress,setProgress] = useState(0)
+  const mutation = useMutation({
     mutationFn: async ({
       file,
       ...data
@@ -210,9 +212,15 @@ export function useEditProduct() {
       let image_url: string | undefined;
 
       if (file) {
-        const res = await uploadCloudinary({ file });
+        const sig = await cloudinary_sign();
+        const res = (await uploadCloudinary({
+          file,
+          sig,
+          onProgress: setProgress,
+        })) as { public_id: string };
         image_url = res.public_id;
       }
+
 
       return editProduct({
         data: { ...data, ...(image_url && { image_url }) },
@@ -224,6 +232,8 @@ export function useEditProduct() {
       message.success("تم التغير");
     },
   });
+
+  return {...mutation,progress}
 }
 export function useEditName() {
   const qc = useQueryClient();
@@ -290,15 +300,21 @@ export function useEdit() {
 export function useAddProduct() {
   const qc = useQueryClient();
   const tenantId = useTenantId();
+  const [progress, setProgress] = useState(0);
 
-  return useMutation({
+  const mutation = useMutation({
     mutationFn: async ({
       file,
       ...data
     }: TypeInsertProduct & { file: File | null }) => {
       let image_url = null;
       if (file) {
-        const res = await uploadCloudinary({ file });
+        const sig = await cloudinary_sign();
+        const res = (await uploadCloudinary({
+          file,
+          sig,
+          onProgress: setProgress,
+        })) as { public_id: string };
         image_url = res.public_id;
       }
 
@@ -310,6 +326,8 @@ export function useAddProduct() {
       message.success("تمت الاضافة");
     },
   });
+
+  return { ...mutation, progress };
 }
 export function useRemoveProduct() {
   const qc = useQueryClient();

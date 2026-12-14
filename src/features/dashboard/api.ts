@@ -252,7 +252,7 @@ export async function updateAvailable({
   return data;
 }
 export async function addProduct(
-  data: TypeInsertProduct & { image_url: string },
+  data: TypeInsertProduct & { image_url: string|null },
 ) {
   const { data: res, error } = await supabase
     .from("products")
@@ -323,23 +323,79 @@ export async function cloudinary_sign() {
   return data;
 }
 
-export async function uploadCloudinary({ file }: { file: File | null }) {
+interface Sig {
+  api_key: string;
+  timestamp: string;
+  signature: string;
+  asset_folder: string;
+  upload_preset: string;
+  cloud_name: string;
+}
+
+export type CloudinaryUploadResponse = {
+  public_id: string;
+  secure_url: string;
+  width: number;
+  height: number;
+  format: string;
+  bytes: number;
+};
+
+export async function uploadCloudinary({
+  file,
+  sig,
+  onProgress,
+}: {
+  file: File | null;
+  sig: Sig;
+  onProgress: (value: number) => void;
+}) {
   if (!file) return;
 
-  const sig = await cloudinary_sign();
-  const formData = new FormData();
-  formData.append("file", file);
-  formData.append("api_key", sig.api_key);
-  formData.append("timestamp", sig.timestamp);
-  formData.append("signature", sig.signature);
-  formData.append("asset_folder", sig.asset_folder);
-  formData.append("upload_preset", sig.upload_preset);
-  const res = await fetch(
-    `https://api.cloudinary.com/v1_1/${sig.cloud_name}/image/upload`,
-    { method: "POST", body: formData },
-  );
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+  return new Promise((res, rej) => {
+    // const sig = await cloudinary_sign();
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("api_key", sig.api_key);
+    formData.append("timestamp", sig.timestamp);
+    formData.append("signature", sig.signature);
+    formData.append("asset_folder", sig.asset_folder);
+    formData.append("upload_preset", sig.upload_preset);
 
-  return data;
+    const xhr = new XMLHttpRequest();
+    xhr.open(
+      "POST",
+      `https://api.cloudinary.com/v1_1/${sig.cloud_name}/image/upload`,
+    );
+
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) {
+        onProgress(Math.round((e.loaded / e.total) * 100));
+      }
+    };
+
+    xhr.onload = () => {
+      let data;
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch {
+        return rej(new Error("حصل خطأ"));
+      }
+      if (xhr.status >= 200 || xhr.status < 300) res(data);
+      else rej(new Error(data.error?.message || "upload Error"));
+    };
+
+    xhr.onerror = () => rej(new Error("Network error"));
+
+    xhr.send(formData);
+  });
+
+  // const res = await fetch(
+  //   `https://api.cloudinary.com/v1_1/${sig.cloud_name}/image/upload`,
+  //   { method: "POST", body: formData },
+  // );
+  // const data = await res.json();
+  // if (!res.ok) throw new Error(data.error?.message || "Upload failed");
+
+  // return data;
 }

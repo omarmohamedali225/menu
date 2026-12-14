@@ -1,3 +1,4 @@
+import Spinner from "@/components/Spinner";
 import {
   useAddProduct,
   useCategories,
@@ -5,7 +6,7 @@ import {
   useExtras,
 } from "@/features/dashboard/hooks";
 import { NumberAr } from "@/helpers/helper";
-import { Form, Input, message, Select, Upload } from "antd";
+import { Form, Input, message, Modal, Select, Upload } from "antd";
 import { useState } from "react";
 import { FaCartPlus } from "react-icons/fa";
 
@@ -23,7 +24,7 @@ export default function AddProduct() {
     price: "0",
     isExtras: false,
   });
-  const { mutateAsync: add, isPending } = useAddProduct();
+  const { mutateAsync: add, isPending, progress } = useAddProduct();
   const { data: categories } = useCategories();
   const { data: extras } = useExtras();
   const { mutateAsync: mutateExtra, isPending: loadExtra } = useEdit();
@@ -37,7 +38,12 @@ export default function AddProduct() {
       <h1>أضافة منتج جديد</h1>
       <h3 className="text-sm text-mute">اداره اسهل لنظام يفهمك</h3>
       <div className="md:flex gap-2 items-center mt-5 md:mt-0">
-        <ItemFake img={feilds.img} name={feilds.name} isExtras={feilds.isExtras} price={feilds.price} />
+        <ItemFake
+          img={feilds.img}
+          name={feilds.name}
+          isExtras={feilds.isExtras}
+          price={feilds.price}
+        />
         <Form
           form={form}
           initialValues={{
@@ -158,7 +164,7 @@ export default function AddProduct() {
               onChange={(e) =>
                 setFeilds((prev) => ({
                   ...prev,
-                  isExtras: e.length>0,
+                  isExtras: e.length > 0,
                 }))
               }
               mode="multiple"
@@ -197,6 +203,13 @@ export default function AddProduct() {
           </button>
         </Form>
       </div>
+      {
+        <Modal open={isLoad} closable={false} footer={false}>
+          <Spinner />
+          <h1 className="text-center">جاري رفع المنتج</h1>
+          <p className="text-center">تم رفع {progress} %</p>
+        </Modal>
+      }
     </div>
   );
 }
