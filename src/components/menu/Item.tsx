@@ -1,6 +1,6 @@
 // import Button from "@/components/Button";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 import Details from "./Details";
 // import { useCartStorage } from "@/hooks/useCartStorage";
 import type { ProductWithCategories } from "@/features/menu/api";
@@ -99,24 +99,12 @@ export default function Item({ product }: { product: ProductWithCategories }) {
             </h2>
 
             {product.extras.length > 0 ? (
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  if (!product.is_available)
-                    return message.info("المنتج غير متوفر");
-                  setSelectProduct(product);
-                  addEventModal();
-                }}
-                className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
-              >
-                <FaCartPlus size={15} />
-              </button>
+              <Btn />
             ) : (
-              <button
+              <Btn
+                status={product.is_available ?? false}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (!product.is_available)
-                    return message.info("المنتج غير متوفر");
 
                   addItem({
                     id: product.id,
@@ -125,15 +113,29 @@ export default function Item({ product }: { product: ProductWithCategories }) {
                     extra: [],
                   });
                 }}
-                className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
-              >
-                {/* {exist?.quantity ? (
-                  "اتضاف منه " + NumberAr(exist?.quantity)
-                ) : (
-                )} */}
-                <FaCartPlus size={15} />
-                {/* <small>{NumberAr(exist?.quantity)}</small> */}
-              </button>
+              />
+              // <button
+              //   onClick={(e) => {
+              //     e.stopPropagation();
+              //     if (!product.is_available)
+              //       return message.info("المنتج غير متوفر");
+
+              //     addItem({
+              //       id: product.id,
+              //       quantity: 1,
+              //       type: "product",
+              //       extra: [],
+              //     });
+              //   }}
+              //   className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
+              // >
+              //   {/* {exist?.quantity ? (
+              //     "اتضاف منه " + NumberAr(exist?.quantity)
+              //   ) : (
+              //   )} */}
+              //   <FaCartPlus size={15} />
+              //   {/* <small>{NumberAr(exist?.quantity)}</small> */}
+              // </button>
             )}
           </div>
         </div>
@@ -149,5 +151,58 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         />
       )}
     </>
+  );
+}
+
+function Btn({
+  onClick,
+  status,
+}: {
+  onClick?: (e: MouseEvent<HTMLButtonElement>) => void;
+  status?: boolean;
+}) {
+  const [active, setActive] = useState(false);
+  const [time, setTime] = useState(3);
+  useEffect(() => {
+    if (time <= 0) return;
+    const t = setInterval(() => {
+      setTime((prev) => {
+        if (prev <= 1) {
+          clearInterval(t);
+          setActive(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(t);
+  }, [active]);
+
+  const start = () => {
+    setTime(3);
+    setActive(true);
+  };
+  return (
+    <button
+      onClick={(e) => {
+        if (onClick) {
+          e.stopPropagation();
+          if (!status) {
+            return message.info("المنتج غير متوفر");
+          }
+          start();
+          onClick(e);
+        }
+      }}
+      data-active={active}
+      className="group data-[active=true]:w-full float-end relative overflow-hidden w-11 h-11  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-[width] duration-150"
+    >
+      <span className="absolute inset-0 group-data-[active=true]:opacity-0 h-full flex items-center justify-center">
+        <FaCartPlus size={15} />
+      </span>
+      <span className="absolute inset-0 opacity-0 translate-y-3.5 scale-75 group-data-[active=true]:opacity-100 flex items-center justify-center group-data-[active=true]:translate-y-0 transition-transform">
+        تمت الاضافة {time}
+      </span>
+    </button>
   );
 }

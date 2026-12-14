@@ -19,10 +19,13 @@ export default function TabsChange() {
     );
   }, [categories]);
 
-
   const CategoryName = useMemo(() => {
     return data.find((e) => e.key === select)?.label ?? "";
   }, [select, data]);
+
+  if (categories?.length === 0) {
+    return <p className="text-center mt-2">لا يتوفر اقسام متاحة في المنيو</p>;
+  }
 
   return (
     <div>

@@ -9,11 +9,23 @@ import Footer from "../Footer";
 
 export default function RootLayout() {
   const { data, isError, isLoading } = useExistTenant();
-  const { data: profile } = useProfile();
+  const { data: profile, isLoading: loadProfile } = useProfile();
+
   useEffect(() => {
     if (!profile) return;
     document.title = "منيو" + " | " + profile?.name;
   }, [profile]);
+
+  const isActive = Boolean(profile?.name?.trim() && profile?.phone?.trim());
+
+  if (!isActive && !loadProfile) {
+    return (
+      <div className="min-h-dvh flex flex-col items-center justify-center">
+        <h1 className="font-bold">المنيو مش مفعل دلوقتي</h1>
+        <p>اتصل بصاحب المنيو وقوله لو تعرفه</p>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (

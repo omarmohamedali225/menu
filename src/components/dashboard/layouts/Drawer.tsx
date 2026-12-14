@@ -12,6 +12,7 @@ import { useDrawer } from "@/contexts/OpenDrawer";
 import { motion } from "motion/react";
 import { Grid } from "antd";
 import { useProfile } from "@/features/dashboard/hooks";
+import { ImageURL } from "../../../../constant";
 const pages = [
   {
     id: crypto.randomUUID(),
@@ -76,7 +77,6 @@ export function Drawer() {
   const screens = Grid.useBreakpoint();
   const { data: profile, isLoading: loadProfile } = useProfile();
 
-
   return (
     <>
       {open && (
@@ -92,7 +92,11 @@ export function Drawer() {
         className="w-60 fixed top-0 bottom-0 p-4 z-40 bg-white md:block border-l border-l-gray-100"
       >
         <div className="flex items-center gap-3 justify-center">
-          <img src="logo.webp" alt="Logo" className="w-14 h-14 rounded-full" />
+          <img
+            src={`${ImageURL}${profile?.logo}`}
+            alt="Logo"
+            className="w-14 h-14 rounded-full"
+          />
           {/* <SlashSquare /> */}
           {/* <span className="bg-indigo-500 w-14 h-14 rounded-2xl content-center text-center text-white font-bold">
             بركة

@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { Outlet } from "react-router";
 import ActivateProfile from "../ActiveProfile";
 import Spinner from "@/components/Spinner";
+import MobileNav_dash from "../MobileNav_dash";
 
 export default function DashLayout() {
   const { data: profile, isLoading } = useProfile();
@@ -21,7 +22,8 @@ export default function DashLayout() {
     <Flex>
       <DrawerContext>
         <Drawer />
-        <div className="w-[calc(100%-240px)] max-md:w-full! mr-auto">
+        <MobileNav_dash/>
+        <div className="w-[calc(100%-240px)] max-md:w-full! mr-auto max-md:pb-16">
           <NavDash />
           <div className="mt-17.25"></div>
           {isActive ? <Outlet /> : <ActivateProfile />}

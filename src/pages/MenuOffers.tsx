@@ -7,6 +7,11 @@ import { FaCartPlus } from "react-icons/fa";
 export default function MenuOffers() {
   const { data: offers } = useOffer();
 
+
+  if (offers?.length === 0) {
+    return <p className="text-center mt-2">لا يتوفر عروض متاحة في المنيو</p>;
+  }
+
   return (
     <>
       <div className="flex justify-between py-4">

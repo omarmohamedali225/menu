@@ -3,6 +3,10 @@ import ItemOffer from "./ItemOffer";
 
 export default function OffersItems() {
   const { data, isLoading, isError } = useOffer();
+
+  
+
+
   return (
     <div className="p-4 space-y-3 clear-end">
       {/* shorts */}

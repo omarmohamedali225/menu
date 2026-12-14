@@ -1,9 +1,12 @@
 import { useProfile } from "@/features/menu/hooks";
 import { motion } from "motion/react";
-import { ImageURL } from "../../../constant";
+import { ImageURL } from "../../../constant/index";
 
 export default function Header() {
   const { data: profile } = useProfile();
+
+
+
   return (
     <div className="relative select-none">
       <img

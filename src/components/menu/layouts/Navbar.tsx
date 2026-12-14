@@ -9,6 +9,7 @@ import { FaHeart, FaWhatsapp } from "react-icons/fa";
 import MenuMobile from "../MenuMobile";
 import { Home, LucideLayoutDashboard } from "lucide-react";
 import MobileNav_v2 from "../MobileNav_v2";
+import { ImageURL } from "../../../../constant";
 
 export default function Navbar() {
   const { handlerOpen } = useCart();
@@ -35,7 +36,7 @@ export default function Navbar() {
                 ease: "linear",
                 type: "spring",
               }}
-              src="/gandofly.webp"
+              src={`${ImageURL}${profile?.logo}`}
               alt="Logo"
               className="w-8 h-8 md:w-14 md:h-14 rounded-full"
             />

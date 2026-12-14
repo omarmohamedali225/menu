@@ -7,6 +7,10 @@ import SectionChangeSticky from "./SectionChangeSticky";
 export default function TabsChangeSticky() {
   const { data: categories } = useCategories();
   const [select, setSelect] = useState("all");
+
+  console.log(categories)
+
+
   const data = useMemo(() => {
     return [{ key: "all", label: "جميع الأصناف" }].concat(
       ...(categories
@@ -19,6 +23,10 @@ export default function TabsChangeSticky() {
         }) ?? []),
     );
   }, [categories]);
+
+  if (categories?.length === 0) {
+    return <p className="text-center mt-2">لا يتوفر اقسام متاحة في المنيو</p>
+  }
 
   return (
     <div>

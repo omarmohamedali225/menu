@@ -189,6 +189,7 @@ export type Database = {
           created_at: string | null
           description: string | null
           id: string
+          logo: string | null
           name: string | null
           phone: string | null
           slogan: string | null
@@ -200,6 +201,7 @@ export type Database = {
           created_at?: string | null
           description?: string | null
           id: string
+          logo?: string | null
           name?: string | null
           phone?: string | null
           slogan?: string | null
@@ -210,6 +212,7 @@ export type Database = {
           created_at?: string | null
           description?: string | null
           id?: string
+          logo?: string | null
           name?: string | null
           phone?: string | null
           slogan?: string | null

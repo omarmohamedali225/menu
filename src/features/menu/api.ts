@@ -82,6 +82,7 @@ const categories = (tenantId: string) =>
     .from("categories")
     .select("*,products!inner(id)")
     .eq("tenant_id", tenantId)
+    .eq("is_available", true)
     .order("sort_order", { ascending: true })
     .order("id", { ascending: true });
 
