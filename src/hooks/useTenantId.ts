@@ -1,6 +1,6 @@
 import useAuth from "./useAuth";
 
-export default function useTenantId() {
+export default function useTenantId():string {
   const { claims } = useAuth();
-  return claims?.user_metadata?.sub;
+  return String(claims?.sub);
 }

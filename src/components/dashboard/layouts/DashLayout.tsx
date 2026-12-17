@@ -9,11 +9,11 @@ import { Outlet } from "react-router";
 import ActivateProfile from "../ActiveProfile";
 import Spinner from "@/components/Spinner";
 import MobileNav_dash from "../MobileNav_dash";
+import useAuth from "@/hooks/useAuth";
 
 export default function DashLayout() {
   const { data: profile, isLoading } = useProfile();
   const isActive = Boolean(profile?.name?.trim() && profile?.phone?.trim());
-
   if (isLoading) {
     return <Spinner />;
   }
@@ -36,6 +36,7 @@ export default function DashLayout() {
 function NavDash() {
   const { handlerOpen } = useDrawer();
   const { data } = useProfile();
+  const {claims} = useAuth()
   useEffect(() => {
     if (!data) return;
     document.title = "منيو" + " | " + data?.name;
@@ -85,7 +86,7 @@ function NavDash() {
           },
         }}
       >
-        <Avatar className="cursor-pointer">🤯</Avatar>
+        <Avatar className="cursor-pointer" src={claims?.user_metadata?.avatar_url} size={40}>{data?.name?.at(0)}</Avatar>
       </Dropdown>
     </div>
   );

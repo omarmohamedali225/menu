@@ -28,8 +28,8 @@ export default function Login() {
     setSuccess(true);
   }
   return (
-    <div className="w-full h-screen flex items-center justify-center from-[#AB081D] to-primary text-white bg-linear-to-r">
-      <div className="w-full max-w-md p-5">
+    <div className="w-full h-screen flex items-center justify-center bg-gray-100">
+      <div className="w-full max-w-md p-5 border shadow border-gray-200 rounded">
         <h1 className="text-center">اهلا بيك في المنصة</h1>
         <p className="text-center mb-5 text-[11px]">ادارة منيو تسهل عليك</p>
         <Form layout="vertical" onFinish={handleSubmit}>
@@ -40,7 +40,6 @@ export default function Login() {
               { type: "email", message: "الايميل غير صالح" },
             ]}
             label={"البريد الالكتروني"}
-            className="[&_label]:text-white!"
           >
             <Input placeholder="omar@gmail.com" />
           </Form.Item>
@@ -51,7 +50,6 @@ export default function Login() {
               { min: 6, message: "كلمة المرور اقل حاجه 6 حروف" },
             ]}
             label={"كلمة السر"}
-            className="[&_label]:text-white!"
           >
             <Input placeholder="*******" />
           </Form.Item>
@@ -65,10 +63,19 @@ export default function Login() {
             )}
           </button>
         </Form>
+        <button
+          className="bg-white shadow p-2 w-full border border-gray-200 my-4"
+          onClick={async () => {
+            await supabase.auth.signInWithOAuth({
+              provider: "google",
+              options: {},
+            });
+          }}
+        >
+          تسجيل بجوجل
+        </button>
         <p className="text-center text-[11px]">
-          <Link to={"/register"}>
-          ليس لديك منيو؟ 
-          سجل الان </Link>
+          <Link to={"/register"}>ليس لديك منيو؟ سجل الان </Link>
         </p>
         {success && (
           <p className="text-center text-[11px]">

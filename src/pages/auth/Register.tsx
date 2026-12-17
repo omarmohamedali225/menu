@@ -45,10 +45,9 @@ export default function Register() {
 الحالة: غير مفعّل ⛔`);
   }
 
-
   return (
-    <div className="w-full h-screen flex items-center justify-center from-[#AB081D] to-primary text-white bg-linear-to-r">
-      <div className="w-full max-w-md p-5">
+    <div className="w-full h-screen flex items-center justify-center bg-gray-100">
+      <div className="w-full max-w-md p-5 border border-gray-200 rounded shadow">
         <h1 className="text-center">تسجيل منيو جديد</h1>
         <p className="text-center mb-5 text-[11px]">ادارة منيو تسهل عليك</p>
         {!success && (
@@ -64,7 +63,6 @@ export default function Register() {
                 { type: "email", message: "الايميل غير صالح" },
               ]}
               label={"البريد الالكتروني"}
-              className="[&_label]:text-white!"
             >
               <Input placeholder="omar@gmail.com" />
             </Form.Item>
@@ -75,7 +73,6 @@ export default function Register() {
                 { min: 6, message: "لازم مش اقل من 6 حروف" },
               ]}
               label={"كلمة السر"}
-              className="[&_label]:text-white!"
             >
               <Input placeholder="*******" />
             </Form.Item>
@@ -83,13 +80,24 @@ export default function Register() {
               disabled={loading}
               className="bg-[#AB081D] text-white bg-linear-to-r px-2 py-1 rounded outline-0 hover:bg-red-500 flex items-center gap-1 transition-colors m-w-20"
             >
-              تسجيل مستخدم جديد
+              إنشاء منيو
               {loading && (
                 <span className="w-4 h-4 border-2 border-l-transparent block rounded-full animate-spin"></span>
               )}
             </button>
           </Form>
         )}
+        <button
+          className="bg-white shadow p-2 w-full border border-gray-200 my-4"
+          onClick={async () => {
+            await supabase.auth.signInWithOAuth({
+              provider: "google",
+              options: {},
+            });
+          }}
+        >
+          تسجيل بجوجل
+        </button>
         <p className="text-center text-[11px]">
           <Link to={"/"}>هل لديك منيو؟ سجل الان </Link>
         </p>
