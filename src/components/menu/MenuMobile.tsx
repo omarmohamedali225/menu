@@ -14,10 +14,10 @@ export default function MenuMobile({ profileName }: { profileName: string }) {
     <div className="md:hidden">
       <Button
         size="small"
-        className="flex items-center gap-1 border! border-[#ECEEF1]! hover:bg-[#ECEEF1]! transition-colors py-1! px-2! rounded-md!"
+        className="flex items-center gap-1 border! border-transparent! hover:bg-[#ECEEF1]! transition-colors py-1! px-2! rounded-md!"
         onClick={() => setOpen(true)}
       >
-        <Menu size={17} />
+        <Menu size={22} />
       </Button>
       <Modal
         open={open}

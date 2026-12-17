@@ -1,12 +1,11 @@
+import ButtonAdd from "@/components/menu/ButtonAdd";
 import type { OffersTypeApi } from "@/features/menu/api";
 import { useOffer } from "@/features/menu/hooks";
 import { NumberAr } from "@/helpers/helper";
 import { useCartStorage } from "@/hooks/useCartStorage";
-import { FaCartPlus } from "react-icons/fa";
 
 export default function MenuOffers() {
   const { data: offers } = useOffer();
-
 
   if (offers?.length === 0) {
     return <p className="text-center mt-2">لا يتوفر عروض متاحة في المنيو</p>;
@@ -63,7 +62,7 @@ function ItemOffer({ offer }: { offer: OffersTypeApi }) {
             <small className="font-normal text-xs">ج.م</small>
           </h2>
 
-          <button
+          {/* <button
             onClick={(e) => {
               e.stopPropagation();
               addItem({
@@ -76,7 +75,19 @@ function ItemOffer({ offer }: { offer: OffersTypeApi }) {
             className="float-end min-w-11 w-max h-11 flex items-center justify-center  border-primary border-2 px-1 py-0.5 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
           >
             <FaCartPlus size={15} />
-          </button>
+          </button> */}
+          <ButtonAdd
+            status={offer.is_available}
+            onClick={(e) => {
+              e.stopPropagation();
+              addItem({
+                id: offer.id,
+                quantity: 1,
+                type: "offer",
+                extra: [],
+              });
+            }}
+          />
         </div>
       </div>
     </div>

@@ -66,7 +66,7 @@ export default function MobileNav_dash() {
     <div className="fixed bottom-3 left-[50%] translate-x-[-50%] w-[90%] md:hidden z-10">
       <ul className="flex overflow-x-scroll [scrollbar-width:none]:hidden [&::-webkit-scrollbar]:hidden gap-x-10 px-2 py-1 justify-between bg-white text-primary border border-gray-300 rounded-2xl">
         {navItems.map((e) => (
-          <li className="z-10 font-bold relative">
+          <li key={e.id} className="z-10 font-bold relative">
             <NavLink
               key={e.id}
               end

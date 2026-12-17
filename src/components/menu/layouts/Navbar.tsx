@@ -147,14 +147,14 @@ export default function Navbar() {
               to={`https://wa.me/+2${profile?.phone}`}
               className="flex items-center gap-1 text-[13px] border border-[#ECEEF1] hover:bg-[#ECEEF1] transition-colors py-1 px-2 rounded-md"
             >
-              <FaWhatsapp size={17} className="text-primary" />
+              <FaWhatsapp size={22} className="text-primary" />
             </Link>
             <button
               className="flex items-center gap-2 bg-primary text-white px-2 rounded-md"
               onClick={handlerOpen}
             >
               <span className="relative inline">
-                <ShoppingCart size={17} />
+                <ShoppingCart size={22} />
                 {data.length > 0 && (
                   <span className="absolute -top-3 ltr:-left-4 rtl:-right-4 bg-white text-primary p-0.5 rounded-full min-w-4 h-4 text-[10px] flex justify-center items-center border border-primary">
                     {NumberAr(data.length)}

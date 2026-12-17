@@ -8,9 +8,6 @@ export default function TabsChangeSticky() {
   const { data: categories } = useCategories();
   const [select, setSelect] = useState("all");
 
-  console.log(categories)
-
-
   const data = useMemo(() => {
     return [{ key: "all", label: "جميع الأصناف" }].concat(
       ...(categories

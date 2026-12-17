@@ -41,36 +41,39 @@ export default function Cart() {
     };
   }, [open, handlerClose]);
 
-  const data: Row[] = cartData.map((c): Row => {
-    if (c.type === "product") {
-      const item = menu?.find((m) => m.id === c.id);
+  const data: Row[] = cartData
+    .map((c): Row => {
+      if (c.type === "product") {
+        const item = menu?.find((m) => m.id === c.id);
 
-      const extras = (c.extra ?? []).flatMap((e) => {
-        const found = item?.extras.find(
-          (i: { id: number }) => e.extraId === i.id,
-        );
-        return found ? [found] : [];
-      });
-      const priceExtra = extras.reduce((val, p) => {
-        const qty = c?.extra?.find((q) => q.extraId === p.id)?.qty ?? 1;
-        const acc = val + p.price * qty;
-        return acc;
-      }, 0);
-      const unitPrice = Number(item?.price) + priceExtra;
-      const price = (Number(item?.price) + priceExtra) * c.quantity;
-      return { ...c, type: "product", item: item, price, unitPrice, extras };
-    }
-    // offer
-    const item = offer?.find((m) => m.id === c.id);
+        const extras = (c.extra ?? []).flatMap((e) => {
+          const found = item?.extras.find(
+            (i: { id: number }) => e.extraId === i.id,
+          );
+          return found ? [found] : [];
+        });
+        const priceExtra = extras.reduce((val, p) => {
+          const qty = c?.extra?.find((q) => q.extraId === p.id)?.qty ?? 1;
+          const acc = val + p.price * qty;
+          return acc;
+        }, 0);
+        const unitPrice = Number(item?.price) + priceExtra;
+        const price = (Number(item?.price) + priceExtra) * c.quantity;
+        return { ...c, type: "product", item: item, price, unitPrice, extras };
+      }
+      // offer
+      const item = offer?.find((m) => m.id === c.id);
 
-    const price = Number(item?.price) * c.quantity;
-    return { ...c, type: "offer", item: item, price };
-  });
+      const price = Number(item?.price) * c.quantity;
+      return { ...c, type: "offer", item: item, price };
+    })
+    .filter((e) => Boolean(e.item) && Boolean(e.item?.is_available));
 
   const totalPrice = data.reduce((sum, i) => {
     const acc = sum + (i?.price ?? 0);
     return acc;
   }, 0);
+
 
   function handleOrder(val: { name: string; address: string; note: string }) {
     const { name, address, note } = val;
