@@ -53,10 +53,6 @@ export const router = createBrowserRouter([
     Component: GuestGuards,
     children: [
       {
-        path: "/register",
-        Component: Register,
-      },
-      {
         path: "/",
         Component: Login,
       },
