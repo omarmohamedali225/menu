@@ -8,8 +8,10 @@ import {
   fetchProducts,
   fetchProfile,
   fetchTenantExists,
+  getProductsWithIds,
 } from "./api";
 import useTenantIdwithParams from "@/hooks/useTenantIdwithParams";
+import useFavorite from "@/hooks/useFavorite";
 
 export function useProductFeatured({
   categoryKey = "all",
@@ -46,7 +48,7 @@ export function useProductsScroll({
   const tenantId = useTenantIdwithParams();
 
   return useInfiniteQuery({
-    queryKey: ["products", tenantId,categoryKey],
+    queryKey: ["products", tenantId, categoryKey],
     queryFn: ({ pageParam }) =>
       fetchProducts(tenantId!, categoryKey, pageParam),
     staleTime: 60 * 60 * 1000, //cache 1 hour
@@ -54,6 +56,18 @@ export function useProductsScroll({
     initialPageParam: 0,
     getNextPageParam: (last) =>
       (last.page + 1) * last.pageSize < last.count ? last.page + 1 : undefined,
+  });
+}
+
+export function useGetProductsWithIds() {
+  const tenantId = useTenantIdwithParams();
+  const { favs, version } = useFavorite();
+  return useQuery({
+    queryKey: ["products", tenantId, version],
+    queryFn: () => getProductsWithIds(...favs),
+    staleTime: 60 * 60 * 1000,
+    enabled: !!tenantId,
+    select: (products) => products.filter((e) => favs.includes(e.id)),
   });
 }
 

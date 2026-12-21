@@ -1,4 +1,9 @@
-import { BadgePercent, Home, LucideLayoutDashboard, ShoppingCart } from "lucide-react";
+import {
+  BadgePercent,
+  Home,
+  LucideLayoutDashboard,
+  ShoppingCart,
+} from "lucide-react";
 import { FaHeart } from "react-icons/fa";
 import { Link, useLocation, useParams } from "react-router";
 import { motion } from "motion/react";
@@ -45,8 +50,7 @@ export default function MobileNav_v2() {
   const { handlerOpen } = useCart();
   const { data } = useCartStorage();
 
-  const uri = pathname.split("/")[2] || '/';
-
+  const uri = pathname.split("/")[2] || "/";
 
   return (
     <div className="fixed bottom-3 left-[50%] translate-x-[-50%] w-[90%] md:hidden">

@@ -22,11 +22,14 @@ export default function Navbar() {
   const url = location.pathname.split("/")[2];
 
   return (
-    <div className="sticky top-0 bg-white z-1 shadow-sm">
+    <div className="sticky top-0 bg-white z-100 shadow-sm">
       <div className="max-w-4xl mx-auto py-3 px-4 border-b-amber-800">
         <div className="flex items-center justify-between gap-3">
           <div className="flex gap-2 items-center">
-            <MenuMobile profileName={profile?.name ?? ""} />
+            <MenuMobile
+              profileName={profile?.name ?? ""}
+              logo={profile?.logo ?? ""}
+            />
             <MobileNav_v2 />
             <motion.img
               animate={{ rotate: 360 }}

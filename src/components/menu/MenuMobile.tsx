@@ -5,8 +5,9 @@ import { Link, useParams } from "react-router";
 import { motion } from "motion/react";
 import { Button, Modal } from "antd";
 import { useState } from "react";
+import { ImageURL } from "../../../constant";
 
-export default function MenuMobile({ profileName }: { profileName: string }) {
+export default function MenuMobile({ profileName,logo }: { profileName: string,logo:string }) {
   const [open, setOpen] = useState(false);
   const { tenantId } = useParams();
 
@@ -37,14 +38,12 @@ export default function MenuMobile({ profileName }: { profileName: string }) {
                 ease: "linear",
                 type: "spring",
               }}
-              src="gandofly.webp"
+              src={`${ImageURL}${logo}`}
               alt="Logo"
               className="w-10 h-10 rounded-full"
             />
             <div className="flex-1 min-w-0">
-              <h1 className=" font-bold text-primary">
-                {profileName}
-              </h1>
+              <h1 className=" font-bold text-primary">{profileName}</h1>
               <p className="font-medium truncate text-[10px] text-[#92400e99]">
                 جندوفلي في السي فود... ملوش حدود 🔥❤️
               </p>

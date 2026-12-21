@@ -8,6 +8,9 @@ import { useCartStorage } from "@/hooks/useCartStorage";
 import { NumberAr } from "@/helpers/helper";
 import { ImageURL } from "./../../../constant/index";
 import ButtonAdd from "./ButtonAdd";
+import useFavorite from "@/hooks/useFavorite";
+import { HeartPlus } from "lucide-react";
+import { FaHeart } from "react-icons/fa";
 
 export default function Item({ product }: { product: ProductWithCategories }) {
   const [selectProduct, setSelectProduct] =
@@ -24,7 +27,10 @@ export default function Item({ product }: { product: ProductWithCategories }) {
   );
 
   const { addItem } = useCartStorage();
+  const { toggleFav, hasFav } = useFavorite();
   // const exist = data.find((e) => e.id === product.id && e.type === "product");
+
+  const isFav = hasFav(product.id);
 
   return (
     <>
@@ -37,8 +43,21 @@ export default function Item({ product }: { product: ProductWithCategories }) {
         initial={{ opacity: 0, y: 10 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        className="bg-white flex flex-col rounded-2xl select-none group border border-gray-200 border-primary-100 hover:translate-0.5 transition-transform shadow"
+        className="relative bg-white flex flex-col rounded-2xl select-none group border border-gray-200 border-primary-100 hover:translate-0.5 transition-transform shadow"
       >
+        <button
+          className="absolute left-2 top-2 z-10 rounded-full w-8 flex items-center justify-center hover:scale-105 h-8 bg-white"
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleFav(product.id);
+          }}
+        >
+          {isFav ? (
+            <FaHeart className="text-[#ab081d]" />
+          ) : (
+            <HeartPlus className="text-[#ab081d]" />
+          )}
+        </button>
         {!product.image_url ? (
           <div className="flex w-full h-full items-center justify-center bg-gray-100 text-gray-400">
             <svg
@@ -149,4 +168,3 @@ export default function Item({ product }: { product: ProductWithCategories }) {
     </>
   );
 }
-

@@ -6,6 +6,7 @@ import StorageCartContext from "@/hooks/useCartStorage";
 import { useExistTenant, useProfile } from "@/features/menu/hooks";
 import { useEffect } from "react";
 import Footer from "../Footer";
+import { FavProvider } from "@/hooks/useFavorite";
 
 export default function RootLayout() {
   const { data, isError, isLoading } = useExistTenant();
@@ -47,12 +48,14 @@ export default function RootLayout() {
   return (
     <CartContext>
       <StorageCartContext>
-        <Navbar />
-        <Cart />
-        <div className="max-w-4xl mx-auto pt-3 px-4 w-full flex-1">
-          <Outlet />
-        </div>
-        <Footer />
+        <FavProvider>
+          <Navbar />
+          <Cart />
+          <div className="max-w-4xl mx-auto pt-3 px-4 w-full flex-1">
+            <Outlet />
+          </div>
+          <Footer />
+        </FavProvider>
       </StorageCartContext>
     </CartContext>
   );

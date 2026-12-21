@@ -17,8 +17,7 @@ export default function SectionChange({
     isFetchingNextPage,
     isLoading,
   } = useProductsScroll({ categoryKey });
-  const loadRef = useRef<HTMLParagraphElement>(null);
-  const stateRef = useRef({hasNextPage, fetchNextPage, isFetchingNextPage});
+  const loadRef = useRef<HTMLDivElement>(null);
   const data = useMemo(() => {
     return products?.pages.flatMap((e) => e.data) ?? [];
   }, [products]);
@@ -28,7 +27,6 @@ export default function SectionChange({
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        const {hasNextPage, fetchNextPage, isFetchingNextPage} = stateRef.current
         if (entry.isIntersecting && !isFetchingNextPage && hasNextPage) {
           fetchNextPage();
         }
@@ -39,8 +37,7 @@ export default function SectionChange({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isLoading,data.length]);
-
+  }, [isLoading, fetchNextPage, isFetchingNextPage, hasNextPage]);
 
   if (isLoading) {
     return <ProductCardSkeleton />;

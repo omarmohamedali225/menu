@@ -77,6 +77,15 @@ export async function fetchProducts(
   return { data, count: count ?? 0, page, pageSize };
 }
 
+export async function getProductsWithIds(...ids: number[]) {
+  const { data, error } = await supabase
+    .from("products")
+    .select("*,categories(*),extras(*)")
+    .in("id", ids);
+  if (error) throw error;
+  return data;
+}
+
 const categories = (tenantId: string) =>
   supabase
     .from("categories")
