@@ -59,7 +59,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
           )}
         </button>
         {!product.image_url ? (
-          <div className="flex w-full h-full items-center justify-center bg-gray-100 text-gray-400">
+          <div className="flex aspect-square items-center justify-center bg-gray-100 text-gray-400">
             <svg
               className="h-12 w-12"
               fill="none"
