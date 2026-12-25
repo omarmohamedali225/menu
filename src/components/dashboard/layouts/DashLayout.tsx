@@ -8,7 +8,7 @@ import { useEffect } from "react";
 import { Outlet } from "react-router";
 import ActivateProfile from "../ActiveProfile";
 import Spinner from "@/components/Spinner";
-import MobileNav_dash from "../MobileNav_dash";
+import MobileNav_dash from "../MobileNavBottomAdmin";
 import useAuth from "@/hooks/useAuth";
 
 export default function DashLayout() {

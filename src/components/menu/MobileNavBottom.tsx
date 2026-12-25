@@ -43,7 +43,7 @@ const navItems = [
   },
 ];
 
-export default function MobileNav_v2() {
+export default function MobileNavBottom() {
   const { tenantId } = useParams();
   const { pathname } = useLocation();
 

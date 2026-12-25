@@ -8,7 +8,7 @@ import { Link, useLocation } from "react-router";
 import { FaHeart, FaWhatsapp } from "react-icons/fa";
 import MenuMobile from "../MenuMobile";
 import { Home, LucideLayoutDashboard } from "lucide-react";
-import MobileNav_v2 from "../MobileNav_v2";
+import MobileNavBottom from "../MobileNavBottom";
 import { ImageURL } from "../../../../constant";
 
 export default function Navbar() {
@@ -30,7 +30,7 @@ export default function Navbar() {
               profileName={profile?.name ?? ""}
               logo={profile?.logo ?? ""}
             />
-            <MobileNav_v2 />
+            <MobileNavBottom />
             <motion.img
               animate={{ rotate: 360 }}
               transition={{

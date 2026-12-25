@@ -15,66 +15,71 @@ const navItems = [
     id: crypto.randomUUID(),
     url: "dashboard",
     name: "الرئيسية",
-    icon: <Home />,
+    icon: <Home size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/products",
-    slug: "products",
     name: "المنتجات",
-    icon: <Package />,
+    icon: <Package size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/products/add",
-    slug: "addProducts",
     name: "أضافة",
-    icon: <Plus />,
+    icon: <Plus size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/categories",
-    slug: "categories",
     name: "التصنيفات",
-    icon: <Layers />,
+    icon: <Layers size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/extras",
-    slug: "extras",
     name: "الأضافات",
-    icon: <PlusCircle />,
+    icon: <PlusCircle size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/offers",
-    slug: "offers",
     name: "العروض",
-    icon: <BadgePercent />,
+    icon: <BadgePercent size={16} />,
   },
   {
     id: crypto.randomUUID(),
     url: "dashboard/settings",
-    slug: "settings",
     name: "الإعدادات",
-    icon: <Settings />,
+    icon: <Settings size={16} />,
   },
 ];
 
-export default function MobileNav_dash() {
+export default function MobileNavBottomAdmin() {
+  return <MobileNavBottom items={navItems} />;
+}
+
+interface ItemsNavMobile {
+  id: string;
+  url: string;
+  name: string;
+  icon: React.ReactElement;
+}
+
+function MobileNavBottom({ items }: { items: ItemsNavMobile[] }) {
   return (
-    <div className="fixed bottom-3 left-[50%] translate-x-[-50%] w-[90%] md:hidden z-10">
-      <ul className="flex overflow-x-scroll [scrollbar-width:none]:hidden [&::-webkit-scrollbar]:hidden gap-x-10 px-2 py-1 justify-between bg-white text-primary border border-gray-300 rounded-2xl">
-        {navItems.map((e) => (
-          <li key={e.id} className="z-10 font-bold relative">
+    <div className="fixed bottom-0 left-[50%] translate-x-[-50%] w-full md:hidden z-100">
+      <ul className="flex gap-x-10 overflow-x-auto  items-center scrollbar-none px-2 py-1 bg-white text-primary border border-gray-300">
+        {items.map((e) => (
+          <li key={e.id} className="z-10 relative flex flex-col items-center">
             <NavLink
               key={e.id}
-              end
               to={"/" + e.url}
-              className="text-sm flex items-center justify-center flex-col gap-1"
+              end
+              className="text-sm flex items-center justify-center flex-col"
             >
               {({ isActive }) => (
-                <div className="z-10 font-bold relative flex flex-col items-center">
+                <>
                   {isActive && (
                     <motion.span
                       transition={{
@@ -82,20 +87,20 @@ export default function MobileNav_dash() {
                         stiffness: 400,
                         damping: 30,
                       }}
+                      layoutScroll
                       layoutId="nav_mobile"
-                      className="absolute top-0 border-2 -my-0.5 w-[calc(100%+10px)] h-[calc(100%+5px)] z-0"
-                    >
-                    </motion.span>
+                      className="absolute -top-1  translate-x-[-50%] left-[50%] from-primary to-transparent from-30% w-[calc(100%+20px)] h-full z-0 bg-linear-to-b"
+                    />
                   )}
                   <motion.span
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                     // animate={{ y: isActive ? -13 : 0 }}
-                    className="z-10 block"
+                    className="z-10 block bg-white rounded-full p-1"
                   >
                     {e.icon}
                   </motion.span>
                   {e.name}
-                </div>
+                </>
               )}
             </NavLink>
           </li>

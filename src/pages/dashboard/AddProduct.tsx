@@ -1,3 +1,5 @@
+import AddCategory from "@/components/dashboard/AddCategory";
+import AddExtra from "@/components/dashboard/AddExtra";
 import Spinner from "@/components/Spinner";
 import {
   useAddProduct,
@@ -7,7 +9,7 @@ import {
 } from "@/features/dashboard/hooks";
 import { NumberAr } from "@/helpers/helper";
 import { Form, Input, message, Modal, Select, Upload } from "antd";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FaCartPlus } from "react-icons/fa";
 
 interface previewCard {
@@ -32,6 +34,22 @@ export default function AddProduct() {
   const isLoad = isPending || loadExtra;
 
   const [form] = Form.useForm();
+
+  const categoriesData = useMemo(() => {
+    return categories?.map((c) => ({
+      key: c.id,
+      label: c.name,
+      value: c.id,
+    }));
+  }, [categories]);
+
+  const extrasData = useMemo(() => {
+    return extras?.map((e) => ({
+      key: e.id,
+      label: e.name,
+      value: e.id,
+    }));
+  }, [extras]);
 
   return (
     <div className="p-4">
@@ -144,23 +162,19 @@ export default function AddProduct() {
               showSearch={{ optionFilterProp: "label" }}
               id="category"
               placeholder="اختار تصنيف"
-              options={categories?.map((c) => ({
-                key: c.id,
-                label: c.name,
-                value: c.id,
-              }))}
+              options={categoriesData}
               placement="topLeft"
             />
           </Form.Item>
+          {categoriesData?.length === 0 && (
+            <p className="font-bold text-xs">مفيش تصنيفات متاحة</p>
+          )}
+          <AddCategory />
           <Form.Item name={"extras"} label={"اضافات"}>
             <Select
               labelInValue
               placeholder="سيبها فاضية لو مش عايز اضافات"
-              options={extras?.map((e) => ({
-                key: e.id,
-                label: e.name,
-                value: e.id,
-              }))}
+              options={extrasData}
               onChange={(e) =>
                 setFeilds((prev) => ({
                   ...prev,
@@ -170,6 +184,10 @@ export default function AddProduct() {
               mode="multiple"
             />
           </Form.Item>
+          {extrasData?.length === 0 && (
+            <p className="font-bold text-xs">مفيش اضافات متاحة</p>
+          )}
+          <AddExtra />
           <Form.Item
             name={"price"}
             className="flex-1"
