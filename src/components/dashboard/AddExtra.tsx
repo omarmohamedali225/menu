@@ -9,6 +9,7 @@ export default function AddExtra() {
   return (
     <div className="flex justify-end">
       <button
+type="button"
         onClick={() => setOpen(true)}
         className="border-primary border-2 px-2 py-1 rounded-lg text-primary cursor-pointer hover:bg-primary hover:text-white transition-colors duration-150"
       >
