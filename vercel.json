@@ -1,7 +1,11 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source":"/:tenantId([0-9a-fA-F-]{36})",
+      "destination":"/api/metadata.ts?id=tenantId"
+    }  
+    ,{
+      "source": "/((?!api/|@|.*\\.).*)",
       "destination": "/index.html"
     }
   ]
