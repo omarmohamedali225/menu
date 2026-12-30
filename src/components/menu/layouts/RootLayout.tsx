@@ -15,7 +15,7 @@ export default function RootLayout() {
   useEffect(() => {
     document.title = "جاري التحميل...";
     if (!loadProfile) {
-      document.title = "منيو " + profile.name;
+      document.title = "منيو | " + profile?.name;
     }
   }, [profile,loadProfile]);
 
