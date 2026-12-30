@@ -5,13 +5,16 @@ import { NumberAr } from "@/helpers/helper";
 
 export function ItemProductCart({ data }: { data: ProductRowCart }) {
   const { addItem, deleteItem } = useCartStorage();
+
   return (
     <div className="flex items-center justify-between gap-4 border-b border-amber-200/70 py-4">
       {/* Product info */}
       <div className="min-w-0 flex-1">
+        {data.item&&
         <h2 className="truncate text-sm font-semibold text-amber-900">
           {data.item?.name}
         </h2>
+        }
         {!data.item?.is_available && (
           <p className="bg-red-200 w-fit px-2 text-[11px] rounded-lg">
             ملاحظة ليس متوفر حاليا
@@ -29,10 +32,11 @@ export function ItemProductCart({ data }: { data: ProductRowCart }) {
               x{NumberAr(e.qty)} {e.name}
             </p>
           ))}
-
-        <span className="mt-1 block text-sm font-bold text-amber-700">
-          {NumberAr(data?.unitPrice)} <small className="font-mono">ج.م</small>
-        </span>
+        {data.item && (
+          <span className="mt-1 block text-sm font-bold text-amber-700">
+            {NumberAr(data?.unitPrice)} <small className="font-mono">ج.م</small>
+          </span>
+        )}
       </div>
 
       {/* Quantity */}

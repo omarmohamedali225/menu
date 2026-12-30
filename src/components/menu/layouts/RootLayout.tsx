@@ -13,9 +13,11 @@ export default function RootLayout() {
   const { data: profile, isLoading: loadProfile } = useProfile();
 
   useEffect(() => {
-    if (!profile) return;
-    document.title = "منيو" + " | " + profile?.name;
-  }, [profile]);
+    document.title = "جاري التحميل...";
+    if (!loadProfile) {
+      document.title = "منيو " + profile.name;
+    }
+  }, [profile,loadProfile]);
 
   const isActive = Boolean(profile?.name?.trim() && profile?.phone?.trim());
 

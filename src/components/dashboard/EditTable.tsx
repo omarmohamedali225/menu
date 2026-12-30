@@ -99,7 +99,7 @@ function EditTableCategory({
   return edit ? (
     <Select
       classNames={{ content: "w-[150px]!" }}
-      defaultValue={categoryId}
+      defaultValue={categoryName}
       defaultOpen
       options={option}
       onBlur={() => setEdit(false)}

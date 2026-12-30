@@ -7,12 +7,18 @@ export default function Header() {
 
   return (
     <div className="relative select-none">
-      <img
-        src={`${ImageURL}${profile?.avatar_url}`}
-        fetchPriority="high"
-        alt={"banner"}
-        className="aspect-12/4 md:aspect-12/3 h-auto rounded-2xl object-cover"
-      />
+      {profile?.avatar_url ? (
+        <motion.img
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          src={`${ImageURL}${profile?.avatar_url}`}
+          fetchPriority="high"
+          alt={"banner"}
+          className="aspect-12/4 md:aspect-12/3 h-auto rounded-2xl object-cover"
+        />
+      ) : (
+        <div className="w-full aspect-12/4 md:aspect-12/3 rounded-2xl bg-gray-200 animate-pulse" />
+      )}
       <div className="absolute inset-0 bg-linear-to-r from-transparent from-10% to-black/50 rounded-2xl flex justify-center flex-col px-5 md:px-10 items-start">
         <motion.h1
           initial={{ y: -100 }}

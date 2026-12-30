@@ -1,6 +1,12 @@
 import type { CartType } from "@/types/Products";
 import { message } from "antd";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import useTenantIdwithParams from "./useTenantIdwithParams";
 // import { useExistTenant } from "@/features/menu/hooks";
 
@@ -30,7 +36,6 @@ export default function StorageCartContext({
 }) {
   const tenantId = useTenantIdwithParams();
   const [data, setData] = useState<CartType[]>(() => loadCart(tenantId!));
-  
 
   useEffect(() => {
     try {
@@ -48,7 +53,7 @@ export default function StorageCartContext({
       .join("|");
   }
 
-  function addItem(item: CartType) {
+  const addItem = useCallback((item: CartType) => {
     setData((prev) => {
       const index = prev.findIndex((p) => {
         return (
@@ -68,22 +73,10 @@ export default function StorageCartContext({
     });
 
     message.success("تم تحديث العربة");
-  }
+  },[]);
 
-  function deleteItem(item: CartType) {
+  const deleteItem = useCallback((item: CartType) => {
     setData((prev) => {
-      // const index = prev.findIndex((p) => {
-      //   if (p.id !== item.id || p.type !== item.type) return false;
-
-      //   if (p.extra && item.extra) {
-      //     return (
-      //       p.extra.length === item.extra.length &&
-      //       item.extra.every((i) => p.extra?.includes(i))
-      //     );
-      //   }
-
-      //   return true;
-      // });
       const index = prev.findIndex((p) => {
         return (
           p.id === item.id &&
@@ -103,7 +96,7 @@ export default function StorageCartContext({
         .filter((e) => e.quantity > 0);
     });
     message.success("تم تحديث العربة");
-  }
+  }, []);
 
   // function addOffer(item: OfferType) {
   //   setOffers((prev) => {

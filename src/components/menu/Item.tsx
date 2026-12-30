@@ -32,11 +32,14 @@ export default function Item({ product }: { product: ProductWithCategories }) {
 
   const isFav = hasFav(product.id);
 
+  const productAvailable =
+    product.is_available && product?.categories?.is_available;
+
   return (
     <>
       <motion.div
         onClick={() => {
-          if (!product.is_available) return message.info("المنتج غير متوفر");
+          if (!productAvailable) return message.info("المنتج غير متوفر");
           setSelectProduct(product);
           addEventModal();
         }}
@@ -83,7 +86,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
               loading="lazy"
             />
             <div className="w-full h-full border"></div>
-            {!product.is_available && (
+            {!productAvailable && (
               <span className="absolute flex-1 top-2 left-2 bg-red-200 text-red-950 px-2 py-1 text-[10px] rounded">
                 مش متوفر
               </span>
@@ -102,7 +105,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
               إضافات متاحة
             </p>
           )} */}
-          {!product.is_available && (
+          {!productAvailable && (
             <span className="bg-red-300 max-w-fit text-red-950 px-2 py-1 text-[10px] rounded">
               مش متوفر
             </span>
@@ -117,7 +120,7 @@ export default function Item({ product }: { product: ProductWithCategories }) {
               <ButtonAdd />
             ) : (
               <ButtonAdd
-                status={product.is_available ?? false}
+                status={productAvailable ?? false}
                 onClick={(e) => {
                   e.stopPropagation();
 

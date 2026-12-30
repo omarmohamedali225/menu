@@ -13,7 +13,9 @@ export default async function handler(req, res) {
     .eq("id", req.query.id)
     .maybeSingle();
 
-  const title = escapeHtml(error?"غير متوفر حاليا":`منيو ${data?.name ?? ""}`);
+  const title = escapeHtml(
+    error ? "غير متوفر حاليا" : `منيو ${data?.name ?? ""}`,
+  );
   const html = readFileSync(
     join(process.cwd(), "dist/index.html"),
     "utf8",
